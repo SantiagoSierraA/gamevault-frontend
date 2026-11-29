@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useId, useMemo, useState } from "react";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { ActiveFilters } from "@/components/catalog/ActiveFilters";
 import { CatalogFiltersPanel } from "@/components/catalog/CatalogFiltersPanel";
 import { CatalogSearchForm } from "@/components/catalog/CatalogSearchForm";
@@ -146,7 +147,11 @@ export function CatalogView() {
               <GameGrid>
                 {page.items.map((game, index) => (
                   <li key={game.id}>
-                    <GameCard game={game} priority={index < 4} />
+                    <GameCard
+                      game={game}
+                      priority={index < 4}
+                      actions={<AddToCartButton gameId={game.id} title={game.title} size="sm" fullWidth />}
+                    />
                   </li>
                 ))}
               </GameGrid>

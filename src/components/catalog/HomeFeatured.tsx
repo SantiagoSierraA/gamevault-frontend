@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { GameCard, GameGrid, GameGridSkeleton } from "@/components/catalog/GameCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { ChevronRightIcon, TagIcon } from "@/components/ui/icons";
@@ -55,7 +56,10 @@ function GameShelf({ filters, cacheKey, empty }: { filters: CatalogFilters; cach
     <GameGrid>
       {games.data.items.map((game) => (
         <li key={game.id}>
-          <GameCard game={game} />
+          <GameCard
+            game={game}
+            actions={<AddToCartButton gameId={game.id} title={game.title} size="sm" fullWidth />}
+          />
         </li>
       ))}
     </GameGrid>
