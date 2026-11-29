@@ -10,6 +10,20 @@ import { useSession } from "@/hooks/use-session";
 import { cn } from "@/lib/cn";
 import { isActivePath, STORE_NAV, visibleNavItems } from "@/lib/navigation";
 
+/**
+ * Versión estática de la cabecera mientras se resuelve la ruta actual (rutas dinámicas como
+ * /juegos/[id] no conocen su pathname al prerenderizar). Mantiene la altura para no desplazar.
+ */
+export function SiteHeaderFallback() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-night-600/60 bg-night-900/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+        <Logo />
+      </div>
+    </header>
+  );
+}
+
 /** Cabecera de la tienda con navegación por rol y menú móvil accesible. */
 export function SiteHeader() {
   const pathname = usePathname();
