@@ -48,3 +48,6 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# generado automaticamente por `next dev` (instrucciones para asistentes de IA)
+AGENTS.md

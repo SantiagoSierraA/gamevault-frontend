@@ -1,0 +1,47 @@
+import type { UserRole } from "@/types/auth";
+
+/**
+ * Navegación principal por rol. Ocultar un enlace solo mejora la experiencia: la autorización
+ * de cada operación la decide el backend (401/403).
+ */
+export interface NavItem {
+  href: string;
+  label: string;
+  /** Quién ve el enlace: "all" = cualquiera, "guest" = sin sesión, o roles concretos. */
+  audience: "all" | "guest" | UserRole[];
+}
+
+export const STORE_NAV: NavItem[] = [
+  { href: "/", label: "Inicio", audience: "all" },
+  { href: "/catalogo", label: "Catálogo", audience: "all" },
+  { href: "/admin", label: "Administración", audience: ["admin"] },
+];
+
+export function visibleNavItems(items: NavItem[], role: UserRole | null): NavItem[] {
+  return items.filter((item) => {
+    if (item.audience === "all") return true;
+    if (item.audience === "guest") return role === null;
+    return role !== null && item.audience.includes(role);
+  });
+}
+
+export function isActivePath(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Ruta de login que vuelve a la página actual tras iniciar sesión. */
+export function loginHref(returnTo?: string | null): string {
+  if (!returnTo || returnTo === "/" || returnTo.startsWith("/login")) return "/login";
+  return `/login?next=${encodeURIComponent(returnTo)}`;
+}
+
+export const ROLE_LABELS: Record<UserRole, string> = {
+  admin: "Administrador",
+  user: "Usuario",
+};
+
+/** Destino por defecto después de iniciar sesión, según el rol. */
+export function homeForRole(role: UserRole): string {
+  return role === "admin" ? "/admin" : "/";
+}
