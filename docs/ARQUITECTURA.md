@@ -59,8 +59,8 @@ Ambos adaptadores entregan a la interfaz un único tipo `AppError`:
 
 | Módulo | Rama | Estado |
 |---|---|---|
-| 1 · Identidad y autenticación (+ infraestructura común) | `feature/modulo-1-auth` | En desarrollo |
-| 2 · Catálogo público | `feature/modulo-2-catalogo` | Pendiente |
+| 1 · Identidad y autenticación (+ infraestructura común) | `feature/modulo-1-auth` | Integrado en `develop` |
+| 2 · Catálogo público | `feature/modulo-2-catalogo` | En desarrollo |
 | 3 · Carrito y compras | `feature/modulo-3-compras` | Pendiente |
 | 4 · Biblioteca y personalización | — | Previsto, no autorizado |
 | 5 · Administración | — | Previsto, no autorizado |
