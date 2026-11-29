@@ -1,5 +1,15 @@
 import { readJson, removeItem, STORAGE_KEYS, writeJson } from "@/lib/storage";
+import {
+  MOCK_CATEGORIES,
+  MOCK_GAMES,
+  MOCK_OFFERS,
+  MOCK_REVIEWS,
+  type MockGameRecord,
+  type MockOfferRecord,
+  type MockReviewRecord,
+} from "@/mocks/data/catalog";
 import { MOCK_USERS, type MockUserRecord } from "@/mocks/data/users";
+import type { Category } from "@/types/catalog";
 
 /**
  * "Base de datos" del modo mock. Vive en memoria y se respalda en localStorage para que la
@@ -26,6 +36,12 @@ export interface MockDatabase {
   tokens: Record<string, MockTokenRecord>;
   revokedTokens: string[];
   verifications: Record<string, MockVerificationRecord>;
+  categories: Category[];
+  games: MockGameRecord[];
+  offers: MockOfferRecord[];
+  reviews: MockReviewRecord[];
+  /** Epoch en ms en que se sembraron los datos: ancla las ventanas relativas de las ofertas. */
+  seededAt: number;
 }
 
 function createSeed(): MockDatabase {
@@ -34,6 +50,11 @@ function createSeed(): MockDatabase {
     tokens: {},
     revokedTokens: [],
     verifications: {},
+    categories: MOCK_CATEGORIES.map((category) => ({ ...category })),
+    games: MOCK_GAMES.map((game) => ({ ...game, categories: [...game.categories] })),
+    offers: MOCK_OFFERS.map((offer) => ({ ...offer })),
+    reviews: MOCK_REVIEWS.map((review) => ({ ...review })),
+    seededAt: Date.now(),
   };
 }
 

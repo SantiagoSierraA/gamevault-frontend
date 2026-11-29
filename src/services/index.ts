@@ -1,7 +1,10 @@
 import { getConfig, type DataSource } from "@/lib/config";
 import { mockAuthService } from "@/mocks/adapters/auth.mock";
+import { mockCatalogService } from "@/mocks/adapters/catalog.mock";
 import { apiAuthService } from "@/services/auth/auth.api";
 import type { AuthService } from "@/services/auth/auth.service";
+import { apiCatalogService } from "@/services/catalog/catalog.api";
+import type { CatalogService } from "@/services/catalog/catalog.service";
 
 /**
  * Fábrica de servicios: el ÚNICO lugar que decide qué adaptador responde cada contrato.
@@ -11,11 +14,12 @@ import type { AuthService } from "@/services/auth/auth.service";
 export interface Services {
   dataSource: DataSource;
   auth: AuthService;
+  catalog: CatalogService;
 }
 
 const ADAPTERS: Record<DataSource, Omit<Services, "dataSource">> = {
-  mock: { auth: mockAuthService },
-  api: { auth: apiAuthService },
+  mock: { auth: mockAuthService, catalog: mockCatalogService },
+  api: { auth: apiAuthService, catalog: apiCatalogService },
 };
 
 let cached: Services | null = null;
@@ -27,9 +31,9 @@ export function getServices(): Services {
   return cached;
 }
 
-/** Solo para pruebas: fuerza un conjunto de servicios. */
-export function setServicesForTesting(services: Services | null): void {
-  cached = services;
+/** Solo para pruebas: fuerza un conjunto de servicios (los no indicados usan el mock). */
+export function setServicesForTesting(services: (Partial<Services> & Pick<Services, "dataSource">) | null): void {
+  cached = services ? { ...ADAPTERS.mock, ...services } : null;
 }
 
-export type { AuthService };
+export type { AuthService, CatalogService };

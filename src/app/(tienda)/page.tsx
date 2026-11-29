@@ -1,7 +1,17 @@
+import { HomeFeatured } from "@/components/catalog/HomeFeatured";
 import { ButtonLink } from "@/components/ui/Button";
 import { GridIcon } from "@/components/ui/icons";
 
 export default function HomePage() {
+  return (
+    <>
+      <HomeHero />
+      <HomeFeatured />
+    </>
+  );
+}
+
+function HomeHero() {
   return (
     <section className="relative overflow-hidden">
       <div className="vault-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
