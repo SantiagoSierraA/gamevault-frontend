@@ -1,8 +1,11 @@
 import { getConfig, type DataSource } from "@/lib/config";
 import { mockAuthService } from "@/mocks/adapters/auth.mock";
+import { mockCartService } from "@/mocks/adapters/cart.mock";
 import { mockCatalogService } from "@/mocks/adapters/catalog.mock";
 import { apiAuthService } from "@/services/auth/auth.api";
 import type { AuthService } from "@/services/auth/auth.service";
+import { apiCartService } from "@/services/cart/cart.api";
+import type { CartService } from "@/services/cart/cart.service";
 import { apiCatalogService } from "@/services/catalog/catalog.api";
 import type { CatalogService } from "@/services/catalog/catalog.service";
 
@@ -15,11 +18,12 @@ export interface Services {
   dataSource: DataSource;
   auth: AuthService;
   catalog: CatalogService;
+  cart: CartService;
 }
 
 const ADAPTERS: Record<DataSource, Omit<Services, "dataSource">> = {
-  mock: { auth: mockAuthService, catalog: mockCatalogService },
-  api: { auth: apiAuthService, catalog: apiCatalogService },
+  mock: { auth: mockAuthService, catalog: mockCatalogService, cart: mockCartService },
+  api: { auth: apiAuthService, catalog: apiCatalogService, cart: apiCartService },
 };
 
 let cached: Services | null = null;
@@ -36,4 +40,4 @@ export function setServicesForTesting(services: (Partial<Services> & Pick<Servic
   cached = services ? { ...ADAPTERS.mock, ...services } : null;
 }
 
-export type { AuthService, CatalogService };
+export type { AuthService, CartService, CatalogService };

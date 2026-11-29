@@ -40,6 +40,10 @@ export interface MockDatabase {
   games: MockGameRecord[];
   offers: MockOfferRecord[];
   reviews: MockReviewRecord[];
+  /** Carritos de invitado por token (ids de juego, en orden de agregado). */
+  guestCarts: Record<string, number[]>;
+  /** Carritos de cuentas por id de usuario. */
+  userCarts: Record<number, number[]>;
   /** Epoch en ms en que se sembraron los datos: ancla las ventanas relativas de las ofertas. */
   seededAt: number;
 }
@@ -54,6 +58,8 @@ function createSeed(): MockDatabase {
     games: MOCK_GAMES.map((game) => ({ ...game, categories: [...game.categories] })),
     offers: MOCK_OFFERS.map((offer) => ({ ...offer })),
     reviews: MOCK_REVIEWS.map((review) => ({ ...review })),
+    guestCarts: {},
+    userCarts: {},
     seededAt: Date.now(),
   };
 }

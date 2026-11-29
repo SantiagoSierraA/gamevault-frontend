@@ -3,6 +3,7 @@ import { tokenStore } from "@/lib/token-store";
 import { normalizeEmail, validateNewPassword } from "@/lib/validators";
 import type { MockUserRecord } from "@/mocks/data/users";
 import { MOCK_VERIFICATION_CODE } from "@/mocks/data/users";
+import { requireMockUser } from "@/mocks/session";
 import { getMockDb, saveMockDb } from "@/mocks/db";
 import { simulateRequest } from "@/mocks/runtime";
 import type { AuthService } from "@/services/auth/auth.service";
@@ -67,33 +68,6 @@ function validationError(field: string, message: string): AppError {
 
 function randomId(): string {
   return Math.random().toString(36).slice(2) + Date.now().toString(36);
-}
-
-/** Resuelve la persona dueña del token guardado, con las mismas reglas que get_current_user. */
-function currentUserRecord(): MockUserRecord {
-  const token = tokenStore.get();
-  if (!token) throw AppError.http(401, "Se requiere autenticacion.", { code: "unauthorized" });
-  const db = getMockDb();
-  if (db.revokedTokens.includes(token)) {
-    throw AppError.http(401, "La sesion fue cerrada. Inicia sesion nuevamente.", {
-      code: "unauthorized",
-    });
-  }
-  const record = db.tokens[token];
-  if (!record || record.expiresAt < Date.now()) {
-    throw AppError.http(401, "Token invalido o expirado.", { code: "unauthorized" });
-  }
-  const user = db.users.find((candidate) => candidate.id === record.userId);
-  if (!user) throw AppError.http(401, "Usuario no encontrado.", { code: "unauthorized" });
-  if (!user.isVerified) {
-    throw AppError.http(401, "Debes verificar tu cuenta antes de continuar.", {
-      code: "unauthorized",
-    });
-  }
-  if (user.isSuspended) {
-    throw AppError.http(403, "Tu cuenta ha sido suspendida.", { code: "forbidden" });
-  }
-  return user;
 }
 
 export const mockAuthService: AuthService = {
@@ -202,6 +176,6 @@ export const mockAuthService: AuthService = {
 
   async me() {
     await simulateRequest({ authenticated: true });
-    return toUser(currentUserRecord());
+    return toUser(requireMockUser());
   },
 };

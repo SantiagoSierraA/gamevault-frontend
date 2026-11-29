@@ -1,6 +1,7 @@
 import { AppError } from "@/lib/errors";
 import type { MockGameRecord } from "@/mocks/data/catalog";
 import { getMockDb } from "@/mocks/db";
+import { activeDiscount, effectivePrice } from "@/mocks/pricing";
 import { isEmptyScenario, simulateRequest } from "@/mocks/runtime";
 import type { CatalogService } from "@/services/catalog/catalog.service";
 import type { CatalogFilters, GameDetail, GameImage, GameSummary, Page } from "@/types/catalog";
@@ -12,8 +13,6 @@ import type { CatalogFilters, GameDetail, GameImage, GameSummary, Page } from "@
  * Los precios que calcula aquí hacen el papel del SERVIDOR simulado: la interfaz solo los muestra.
  */
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 function validationError(field: string, message: string): AppError {
   return AppError.http(422, "Datos de entrada invalidos.", {
     code: "validation_error",
@@ -23,25 +22,6 @@ function validationError(field: string, message: string): AppError {
 
 function notFound(): AppError {
   return AppError.http(404, "Juego no encontrado.", { code: "not_found" });
-}
-
-/** Descuento de la oferta vigente (ventanas relativas a la fecha de siembra, como el seed). */
-function activeDiscount(slug: string, now = Date.now()): number {
-  const { offers, seededAt } = getMockDb();
-  const offer = offers.find((item) => {
-    if (item.gameSlug !== slug) return false;
-    const startsAt = seededAt + item.startsOffsetDays * DAY_MS;
-    const endsAt = seededAt + item.endsOffsetDays * DAY_MS;
-    return startsAt <= now && now < endsAt;
-  });
-  return offer?.discountPercent ?? 0;
-}
-
-/** Misma fórmula que compute_effective_price: base − base·pct/100, redondeado a 2 decimales. */
-function effectivePrice(basePrice: string, discountPercent: number): string {
-  const baseCents = Math.round(Number(basePrice) * 100);
-  const finalCents = Math.round(baseCents - (baseCents * discountPercent) / 100);
-  return (finalCents / 100).toFixed(2);
 }
 
 function ratingStats(slug: string): { average: number | null; count: number } {

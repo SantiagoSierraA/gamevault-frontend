@@ -59,6 +59,8 @@ export const STORAGE_KEYS = {
   accessToken: "gv:access-token",
   /** Correo y momento de envío del último código de verificación (sessionStorage). */
   pendingVerification: "gv:pending-verification",
+  /** Token del carrito de invitado, cabecera X-Cart-Token (localStorage). */
+  cartToken: "gv:cart-token",
   /** Escenario controlado activo del modo mock (localStorage). */
   mockScenario: "gv:mock-scenario",
   /** Base de datos simulada del modo mock (localStorage). */
