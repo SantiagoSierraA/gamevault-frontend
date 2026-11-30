@@ -24,7 +24,7 @@ export function SessionNoticeBanner() {
           title="Tu sesión expiró"
           action={
             <div className="flex flex-wrap gap-2">
-              <Link href={loginHref(pathname)} className="font-semibold text-volt-300 underline underline-offset-4 hover:text-volt-200">
+              <Link href={loginHref(pathname)} className="font-semibold text-brand-300 underline underline-offset-4 hover:text-brand-200">
                 Iniciar sesión nuevamente
               </Link>
               <Button variant="ghost" size="sm" onClick={dismissNotice}>

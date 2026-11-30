@@ -18,7 +18,7 @@ export function LoadingState({ label = "Cargando…", className }: LoadingStateP
       aria-live="polite"
       className={cn("flex flex-col items-center justify-center gap-3 py-16 text-fog-300", className)}
     >
-      <Spinner className="text-pulse-300 [&_svg]:size-7" />
+      <Spinner className="text-ice-300 [&_svg]:size-7" />
       <p className="text-sm">{label}</p>
     </div>
   );
@@ -61,7 +61,7 @@ function StatePanel({
 }
 
 export function EmptyState(props: Omit<StatePanelProps, "icon"> & { icon?: ReactNode }) {
-  return <StatePanel {...props} icon={props.icon ?? <InboxIcon className="size-7 text-pulse-300" />} />;
+  return <StatePanel {...props} icon={props.icon ?? <InboxIcon className="size-7 text-ice-300" />} />;
 }
 
 interface ErrorStateProps extends Omit<StatePanelProps, "icon" | "title"> {

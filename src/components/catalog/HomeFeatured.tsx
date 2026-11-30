@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { GameCard, GameGrid, GameGridSkeleton } from "@/components/catalog/GameCard";
 import { ButtonLink } from "@/components/ui/Button";
-import { ChevronRightIcon, TagIcon } from "@/components/ui/icons";
+import { ArrowRightIcon, TagIcon } from "@/components/ui/icons";
 import { EmptyState, ErrorState } from "@/components/ui/States";
 import { useCategories, useGames } from "@/hooks/use-catalog";
 import { defaultFilters } from "@/lib/catalog-filters";
@@ -25,14 +25,14 @@ function ShelfHeader({ id, title, description, href, linkLabel }: {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div className="flex flex-col gap-1">
-        <h2 id={id} className="text-2xl font-bold sm:text-3xl">
+        <h2 id={id} className="border-l-4 border-brand-400 pl-3 text-2xl sm:text-3xl">
           {title}
         </h2>
-        <p className="text-fog-300">{description}</p>
+        <p className="pl-4 text-fog-300">{description}</p>
       </div>
-      <Link href={href} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-pulse-300 hover:text-pulse-200">
+      <Link href={href} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-400 hover:text-brand-300">
         {linkLabel}
-        <ChevronRightIcon className="size-4" />
+        <ArrowRightIcon className="size-4" />
       </Link>
     </div>
   );
@@ -71,14 +71,14 @@ export function HomeFeatured() {
   const categories = useCategories();
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 pb-20 sm:px-6 lg:px-8">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 pb-20 pt-12 sm:px-6 lg:px-8">
       <section aria-labelledby="ofertas" className="flex flex-col gap-6">
         <ShelfHeader
           id="ofertas"
           title="Ofertas vigentes"
           description="Descuentos activos informados por la tienda."
           href="/catalogo?oferta=1"
-          linkLabel="Ver todas las ofertas"
+          linkLabel="Ver todas"
         />
         <GameShelf
           filters={OFFERS}
@@ -86,7 +86,7 @@ export function HomeFeatured() {
           empty={
             <EmptyState
               headingLevel="h3"
-              icon={<TagIcon className="size-7 text-pulse-300" />}
+              icon={<TagIcon className="size-7 text-ice-300" />}
               title="No hay ofertas activas en este momento"
               description="Revisa el catálogo completo: siempre hay algo nuevo por descubrir."
               action={<ButtonLink href="/catalogo">Ver catálogo</ButtonLink>}
@@ -101,7 +101,7 @@ export function HomeFeatured() {
           title="Los más populares"
           description="Los títulos que más se compran en GameVault."
           href="/catalogo"
-          linkLabel="Explorar catálogo"
+          linkLabel="Ver catálogo"
         />
         <GameShelf
           filters={POPULAR}
@@ -118,7 +118,7 @@ export function HomeFeatured() {
 
       {categories.status === "success" && categories.data && categories.data.length > 0 ? (
         <section aria-labelledby="categorias" className="flex flex-col gap-6">
-          <h2 id="categorias" className="text-2xl font-bold sm:text-3xl">
+          <h2 id="categorias" className="text-2xl sm:text-3xl">
             Explora por categoría
           </h2>
           <ul className="flex flex-wrap gap-2">
@@ -126,7 +126,7 @@ export function HomeFeatured() {
               <li key={category.slug}>
                 <Link
                   href={`/catalogo?categoria=${encodeURIComponent(category.slug)}`}
-                  className="inline-flex min-h-11 items-center rounded-xl border border-night-500 bg-night-800/70 px-4 text-sm font-medium text-fog-100 transition-colors hover:border-volt-400/70 hover:bg-night-750"
+                  className="inline-flex min-h-11 items-center rounded-xl border border-night-500 bg-night-800/70 px-4 text-sm font-medium text-fog-100 transition-colors hover:border-brand-400/70 hover:bg-night-750"
                 >
                   {category.name}
                 </Link>

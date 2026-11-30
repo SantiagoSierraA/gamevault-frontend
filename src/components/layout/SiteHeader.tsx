@@ -62,7 +62,7 @@ export function SiteHeader() {
                       "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                       active ? "text-fog-50" : "text-fog-300 hover:text-fog-50",
                       active &&
-                        "after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-volt-400 after:to-pulse-400",
+                        "after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:rounded-full after:bg-brand-400",
                     )}
                   >
                     {item.label}

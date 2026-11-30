@@ -21,7 +21,7 @@ export function OrderConfirmation({ order }: { order: OrderDetail }) {
         <div className="grid size-14 place-items-center rounded-2xl bg-success-500/15">
           <CheckCircleIcon className="size-8 text-success-300" />
         </div>
-        <h2 id="compra-confirmada" ref={headingRef} tabIndex={-1} className="text-2xl font-bold outline-none sm:text-3xl">
+        <h2 id="compra-confirmada" ref={headingRef} tabIndex={-1} className="text-2xl outline-none sm:text-3xl">
           ¡Compra confirmada!
         </h2>
         <p className="text-fog-300">
@@ -62,7 +62,7 @@ export function OrderConfirmation({ order }: { order: OrderDetail }) {
         </div>
         <div className="flex items-baseline justify-between">
           <dt className="text-base font-semibold text-fog-50">Total pagado</dt>
-          <dd className="font-display text-2xl font-bold text-fog-50">{formatPrice(order.total)}</dd>
+          <dd className="font-display text-2xl font-semibold text-fog-50">{formatPrice(order.total)}</dd>
         </div>
       </dl>
 

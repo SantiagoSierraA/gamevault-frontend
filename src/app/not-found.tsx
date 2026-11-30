@@ -4,10 +4,10 @@ import { Logo } from "@/components/layout/Logo";
 
 export default function NotFound() {
   return (
-    <main id="contenido" className="vault-grid flex flex-1 flex-col items-center justify-center gap-6 px-4 py-24 text-center">
+    <main id="contenido" className="flex flex-1 flex-col items-center justify-center gap-6 px-4 py-24 text-center">
       <Logo />
-      <p className="font-display text-7xl font-bold text-volt-300">404</p>
-      <h1 className="text-2xl font-bold">Esta sala de la bóveda está vacía</h1>
+      <p className="font-display text-7xl font-semibold text-brand-300">404</p>
+      <h1 className="text-2xl">Esta sala de la bóveda está vacía</h1>
       <p className="max-w-md text-fog-300">
         La página que buscas no existe o cambió de lugar. Revisa la dirección o vuelve a explorar.
       </p>

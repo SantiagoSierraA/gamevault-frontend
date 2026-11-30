@@ -20,7 +20,7 @@ export function CartItemRow({ item, removing, disabled, onRemove }: CartItemRowP
     <article className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-5">
       <div className="flex min-w-0 flex-col gap-1">
         <h3 className="text-base font-semibold">
-          <Link href={gameHref(item.slug)} className="hover:text-pulse-200">
+          <Link href={gameHref(item.slug)} className="hover:text-ice-200">
             {item.title}
           </Link>
         </h3>

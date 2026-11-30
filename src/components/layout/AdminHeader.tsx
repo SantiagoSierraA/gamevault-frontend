@@ -7,7 +7,7 @@ import { Logo } from "@/components/layout/Logo";
 /** Barra superior del área administrativa: identidad propia, mismos patrones que la tienda. */
 export function AdminHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-volt-500/30 bg-night-950/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-brand-500/30 bg-night-950/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Logo href="/admin" tag="Admin" />
         <nav aria-label="Navegación de administración" className="ml-4 hidden sm:block">

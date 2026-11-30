@@ -30,7 +30,7 @@ export function CheckoutReview({ cart, processing, error, retrySafe, onConfirm, 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-8">
       <section aria-labelledby="revision-compra" className="flex flex-col gap-4">
-        <h2 id="revision-compra" ref={headingRef} tabIndex={-1} className="text-2xl font-bold outline-none">
+        <h2 id="revision-compra" ref={headingRef} tabIndex={-1} className="text-2xl outline-none">
           Revisa tu compra
         </h2>
         <p className="text-sm text-fog-300">

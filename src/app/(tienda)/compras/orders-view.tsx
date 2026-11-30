@@ -37,7 +37,7 @@ export function OrdersView() {
   } else if (!data || data.total === 0) {
     content = (
       <EmptyState
-        icon={<InboxIcon className="size-7 text-pulse-300" />}
+        icon={<InboxIcon className="size-7 text-ice-300" />}
         title="Aún no tienes compras"
         description="Cuando confirmes una compra aparecerá aquí con su detalle."
         action={
@@ -65,7 +65,7 @@ export function OrdersView() {
         <ul className="flex flex-col gap-3">
           {data.items.map((order) => (
             <li key={order.orderCode}>
-              <article className="surface relative flex flex-col gap-3 p-5 transition-colors hover:border-volt-400/60 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-pulse-300 sm:flex-row sm:items-center sm:justify-between">
+              <article className="surface relative flex flex-col gap-3 p-5 transition-colors hover:border-brand-400/60 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ice-300 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-col gap-1">
                   <h2 className="font-mono text-base font-semibold text-fog-50">
                     <Link
@@ -82,7 +82,7 @@ export function OrdersView() {
                 </div>
                 <div className="flex items-center justify-between gap-4 sm:justify-end">
                   <OrderStatusBadge status={order.status} />
-                  <p className="font-display text-lg font-bold text-fog-50">
+                  <p className="font-display text-lg font-semibold text-fog-50">
                     <span className="sr-only">Total: </span>
                     {formatPrice(order.total)}
                   </p>
@@ -100,7 +100,7 @@ export function OrdersView() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold sm:text-4xl">Mis compras</h1>
+        <h1 className="text-3xl sm:text-4xl">Mis compras</h1>
         <p className="text-fog-300">Historial de tus pedidos, del más reciente al más antiguo.</p>
       </header>
       {content}

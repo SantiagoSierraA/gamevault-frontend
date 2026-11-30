@@ -95,7 +95,7 @@ export function CartView() {
   } else if (cart.items.length === 0) {
     content = (
       <EmptyState
-        icon={<CartIcon className="size-7 text-pulse-300" />}
+        icon={<CartIcon className="size-7 text-ice-300" />}
         title="Tu carrito está vacío"
         description="Explora el catálogo y agrega los juegos que quieras comprar."
         action={
@@ -161,7 +161,7 @@ export function CartView() {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 md:py-10 lg:px-8">
       <header className="flex flex-col gap-1">
-        <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-bold outline-none sm:text-4xl">
+        <h1 ref={headingRef} tabIndex={-1} className="text-3xl outline-none sm:text-4xl">
           Tu carrito
         </h1>
         <p className="text-fog-300">

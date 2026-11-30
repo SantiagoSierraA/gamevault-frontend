@@ -28,7 +28,7 @@ function Section({ legend, children }: { legend: string; children: ReactNode }) 
   );
 }
 
-const CHECK = "size-4 shrink-0 rounded border-night-500 bg-night-850 accent-volt-500";
+const CHECK = "size-4 shrink-0 rounded border-night-500 bg-night-850 accent-brand-500";
 
 /** Filtros combinables del catálogo. Cada cambio se refleja en la URL. */
 export function CatalogFiltersPanel({
@@ -134,7 +134,7 @@ export function CatalogFiltersPanel({
                   id={id}
                   type="radio"
                   name={`${ids}-rating`}
-                  className="size-4 accent-volt-500"
+                  className="size-4 accent-brand-500"
                   checked={filters.minRating === rating}
                   onChange={() => apply({ minRating: rating })}
                 />

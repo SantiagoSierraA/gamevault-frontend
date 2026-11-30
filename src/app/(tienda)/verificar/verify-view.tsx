@@ -129,14 +129,14 @@ export function VerifyView() {
       title="Confirma tu correo"
       description={
         <span className="flex items-start gap-2">
-          <MailIcon className="mt-0.5 size-4 shrink-0 text-pulse-300" />
+          <MailIcon className="mt-0.5 size-4 shrink-0 text-ice-300" />
           Ingresa el código de 6 dígitos que enviamos a tu correo para activar la cuenta.
         </span>
       }
       footer={
         <p>
           ¿Ya verificaste tu cuenta?{" "}
-          <Link href="/login" className="font-semibold text-volt-300 underline-offset-4 hover:underline">
+          <Link href="/login" className="font-semibold text-brand-300 underline-offset-4 hover:underline">
             Inicia sesión
           </Link>
         </p>

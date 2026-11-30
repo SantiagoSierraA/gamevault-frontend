@@ -33,7 +33,7 @@ export function CartSummary({ cart, children, title = "Resumen" }: CartSummaryPr
         </div>
         <div className="flex items-baseline justify-between gap-4 border-t border-night-600/70 pt-3">
           <dt className="text-base font-semibold text-fog-50">Total</dt>
-          <dd className="font-display text-2xl font-bold text-fog-50">{formatPrice(cart.total)}</dd>
+          <dd className="font-display text-2xl font-semibold text-fog-50">{formatPrice(cart.total)}</dd>
         </div>
       </dl>
       <p className="text-xs text-fog-400">

@@ -6,7 +6,7 @@ export type AlertTone = "info" | "success" | "warning" | "error";
 
 const TONES: Record<AlertTone, { box: string; icon: ReactNode }> = {
   info: {
-    box: "border-pulse-400/40 bg-pulse-500/10 text-pulse-200",
+    box: "border-ice-400/40 bg-ice-500/10 text-ice-200",
     icon: <InfoIcon className="size-5 shrink-0" />,
   },
   success: {

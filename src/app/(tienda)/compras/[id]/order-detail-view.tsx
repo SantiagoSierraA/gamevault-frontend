@@ -67,7 +67,7 @@ export function OrderDetailView() {
       {back}
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold sm:text-3xl">
+          <h1 className="text-2xl sm:text-3xl">
             Pedido <span className="font-mono">{detail.orderCode}</span>
           </h1>
           <OrderStatusBadge status={detail.status} />
@@ -89,7 +89,7 @@ export function OrderDetailView() {
             >
               <div className="flex flex-col gap-0.5">
                 {item.gameId !== null ? (
-                  <Link href={gameHref(item.slugSnapshot)} className="font-semibold text-fog-50 hover:text-pulse-200">
+                  <Link href={gameHref(item.slugSnapshot)} className="font-semibold text-fog-50 hover:text-ice-200">
                     {item.titleSnapshot}
                   </Link>
                 ) : (
@@ -134,7 +134,7 @@ export function OrderDetailView() {
             </div>
             <div className="flex items-baseline justify-between border-t border-night-600/70 pt-2">
               <dt className="font-semibold text-fog-50">Total pagado</dt>
-              <dd className="font-display text-xl font-bold text-fog-50">{formatPrice(detail.total)}</dd>
+              <dd className="font-display text-xl font-semibold text-fog-50">{formatPrice(detail.total)}</dd>
             </div>
           </dl>
         </section>

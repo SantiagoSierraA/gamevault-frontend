@@ -46,7 +46,7 @@ export function GameGallery({ title, images }: GameGalleryProps) {
                   aria-label={`Ver ${altFor(index).charAt(0).toLowerCase()}${altFor(index).slice(1)}`}
                   className={cn(
                     "block overflow-hidden rounded-xl border-2 transition-colors",
-                    active ? "border-pulse-300" : "border-transparent opacity-75 hover:opacity-100",
+                    active ? "border-ice-300" : "border-transparent opacity-75 hover:opacity-100",
                   )}
                 >
                   <GameCover src={image.url} alt="" className="h-16 w-24 sm:h-20 sm:w-32" />

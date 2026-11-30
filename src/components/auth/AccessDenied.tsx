@@ -15,7 +15,7 @@ export function AccessDenied({ reason, returnTo }: AccessDeniedProps) {
     return (
       <EmptyState
         headingLevel="h1"
-        icon={<LockIcon className="size-7 text-volt-300" />}
+        icon={<LockIcon className="size-7 text-brand-300" />}
         title="Inicia sesión para continuar"
         description="Esta sección es personal. Inicia sesión y te traeremos de vuelta aquí."
         action={

@@ -51,7 +51,7 @@ export function RegisterView() {
       footer={
         <p>
           ¿Ya tienes cuenta?{" "}
-          <Link href="/login" className="font-semibold text-volt-300 underline-offset-4 hover:underline">
+          <Link href="/login" className="font-semibold text-brand-300 underline-offset-4 hover:underline">
             Inicia sesión
           </Link>
         </p>
