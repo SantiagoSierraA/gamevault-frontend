@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { CheckCircleIcon, GridIcon } from "@/components/ui/icons";
 import { formatDateTime, formatPrice, parseServerDateTime, pluralize } from "@/lib/format";
+import { orderHref } from "@/lib/navigation";
 import type { OrderDetail } from "@/types/order";
 
 /** Compra exitosa: confirmación con los datos que devolvió el servidor (o el escenario mock). */
@@ -70,6 +71,7 @@ export function OrderConfirmation({ order }: { order: OrderDetail }) {
       </p>
 
       <div className="flex flex-wrap justify-center gap-3">
+        <ButtonLink href={orderHref(order.orderCode)}>Ver detalle del pedido</ButtonLink>
         <ButtonLink href="/catalogo" variant="secondary">
           <GridIcon className="size-4" />
           Seguir explorando

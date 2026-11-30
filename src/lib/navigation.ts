@@ -14,6 +14,7 @@ export interface NavItem {
 export const STORE_NAV: NavItem[] = [
   { href: "/", label: "Inicio", audience: "all" },
   { href: "/catalogo", label: "Catálogo", audience: "all" },
+  { href: "/compras", label: "Mis compras", audience: ["user", "admin"] },
   { href: "/admin", label: "Administración", audience: ["admin"] },
 ];
 
@@ -40,6 +41,11 @@ export const ROLE_LABELS: Record<UserRole, string> = {
   admin: "Administrador",
   user: "Usuario",
 };
+
+/** Detalle de un pedido (el segmento lleva el order_code). */
+export function orderHref(orderCode: string): string {
+  return `/compras/${encodeURIComponent(orderCode)}`;
+}
 
 /** Destino por defecto después de iniciar sesión, según el rol. */
 export function homeForRole(role: UserRole): string {
