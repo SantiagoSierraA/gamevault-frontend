@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { SessionNoticeBanner } from "@/components/auth/SessionNoticeBanner";
+import { CartMergeNotice } from "@/components/cart/CartMergeNotice";
 import { DataSourceBar } from "@/components/layout/DataSourceBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader, SiteHeaderFallback } from "@/components/layout/SiteHeader";
@@ -17,6 +18,7 @@ export default function StoreLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <SessionNoticeBanner />
       </Suspense>
+      <CartMergeNotice />
       <main id="contenido" tabIndex={-1} className="flex w-full flex-1 flex-col outline-none">
         {children}
       </main>

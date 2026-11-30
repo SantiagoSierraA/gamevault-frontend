@@ -124,7 +124,7 @@ export function CartView() {
                 Iniciar sesión para comprar
               </ButtonLink>
               <p className="text-xs text-fog-400">
-                Para comprar necesitas una cuenta verificada.
+                Tu carrito se conserva: al iniciar sesión se suma al de tu cuenta.
               </p>
             </div>
           )}

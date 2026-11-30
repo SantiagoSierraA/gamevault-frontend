@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { useSession } from "@/hooks/use-session";
+import { cartTokenStore } from "@/lib/cart-token";
 import { toAppError, type AppError } from "@/lib/errors";
 import { getServices } from "@/services";
 import { DEMO_SCENARIO_EVENT } from "@/services/demo.service";
@@ -23,6 +24,11 @@ import { EMPTY_CART, type Cart } from "@/types/cart";
  */
 
 export type CartStatus = "loading" | "ready" | "error";
+
+/** Resultado de fusionar el carrito de invitado con el de la cuenta (POST /cart/merge). */
+export type MergeResult =
+  | { status: "merged"; guestCount: number | null; totalCount: number }
+  | { status: "failed"; error: AppError };
 
 export interface CartContextValue {
   status: CartStatus;
@@ -37,8 +43,12 @@ export interface CartContextValue {
   removeItem(gameId: number): Promise<Cart>;
   clear(): Promise<void>;
   refresh(): Promise<void>;
-  /** Reemplaza el carrito con uno entregado por el servidor (p. ej. tras la fusión al iniciar sesión). */
+  /** Reemplaza el carrito con uno entregado por el servidor. */
   replaceCart(cart: Cart): void;
+  /** Último resultado de la fusión al iniciar sesión (null si no hubo carrito de invitado). */
+  mergeResult: MergeResult | null;
+  retryMerge(): Promise<void>;
+  dismissMergeResult(): void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -49,6 +59,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<Cart>(EMPTY_CART);
   const [error, setError] = useState<AppError | null>(null);
   const [pendingIds, setPendingIds] = useState<ReadonlySet<number>>(new Set());
+  const [mergeResult, setMergeResult] = useState<MergeResult | null>(null);
+  const cartRef = useRef(cart);
+  useEffect(() => {
+    cartRef.current = cart;
+  }, [cart]);
   // Solo se aplica una respuesta si es más nueva que la última aplicada (evita respuestas fuera de orden).
   const lastRequest = useRef(0);
   const lastApplied = useRef(0);
@@ -119,14 +134,46 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const replaceCart = useCallback((next: Cart) => apply(++lastRequest.current, next), [apply]);
 
+  /**
+   * Fusión según el contrato del backend: el servidor pasa los juegos del invitado a la cuenta
+   * sin duplicarlos. La interfaz no decide nada: muestra el carrito resultante.
+   */
+  const merge = useCallback(
+    async (guestCount: number | null) => {
+      const requestId = ++lastRequest.current;
+      setStatus((current) => (current === "ready" ? current : "loading"));
+      try {
+        const merged = await getServices().cart.merge();
+        apply(requestId, merged);
+        setMergeResult({ status: "merged", guestCount, totalCount: merged.items.length });
+      } catch (caught) {
+        // El token de invitado se conserva para reintentar; mientras, se muestra el carrito de la cuenta.
+        setMergeResult({ status: "failed", error: toAppError(caught) });
+        await refresh();
+      }
+    },
+    [apply, refresh],
+  );
+
+  const retryMerge = useCallback(() => merge(null), [merge]);
+
   // Quién es dueño del carrito: invitado o la cuenta. Al cambiar, se vuelve a consultar.
   const owner = sessionStatus === "loading" ? null : (user?.id ?? "invitado");
+  const previousOwner = useRef<typeof owner>(null);
 
   useEffect(() => {
     if (owner === null) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sincroniza con el servidor al cambiar de dueño
+    const from = previousOwner.current;
+    previousOwner.current = owner;
+    if (owner !== "invitado" && cartTokenStore.get()) {
+      // Inició sesión (o recuperó la sesión) con un carrito de invitado pendiente: se fusiona.
+      const guestCount = from === "invitado" ? cartRef.current.items.length : null;
+      void merge(guestCount);
+      return;
+    }
+    if (owner === "invitado") setMergeResult(null);
     void refresh();
-  }, [owner, refresh]);
+  }, [owner, refresh, merge]);
 
   useEffect(() => {
     const onScenario = () => void refresh();
@@ -147,8 +194,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       clear,
       refresh,
       replaceCart,
+      mergeResult,
+      retryMerge,
+      dismissMergeResult: () => setMergeResult(null),
     }),
-    [status, cart, error, pendingIds, addItem, removeItem, clear, refresh, replaceCart],
+    [status, cart, error, pendingIds, addItem, removeItem, clear, refresh, replaceCart, mergeResult, retryMerge],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
