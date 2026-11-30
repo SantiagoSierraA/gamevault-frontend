@@ -3,18 +3,24 @@
 import { useRef, useState } from "react";
 import { CartItemRow } from "@/components/cart/CartItemRow";
 import { CartSummary } from "@/components/cart/CartSummary";
+import { CheckoutReview } from "@/components/checkout/CheckoutReview";
+import { OrderConfirmation } from "@/components/checkout/OrderConfirmation";
 import { Alert } from "@/components/ui/Alert";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { CartIcon, GridIcon, TrashIcon } from "@/components/ui/icons";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/States";
 import { useCart } from "@/hooks/use-cart";
+import { useCheckout } from "@/hooks/use-checkout";
 import { useSession } from "@/hooks/use-session";
 import { getUserMessage } from "@/lib/errors";
 import { loginHref } from "@/lib/navigation";
 import type { CartItem } from "@/types/cart";
 
-/** Carrito de invitado o de cuenta: revisar juegos, quitarlos, vaciar y ver los totales del servidor. */
+/**
+ * Carrito de invitado o de cuenta: revisar juegos, quitarlos, vaciar y ver los totales del servidor.
+ * Con sesión, continúa a la revisión y confirmación simulada de la compra.
+ */
 export function CartView() {
   const { status, cart, error, pendingIds, removeItem, clear, refresh } = useCart();
   const { status: sessionStatus, user } = useSession();
@@ -23,6 +29,9 @@ export function CartView() {
   const [confirmClear, setConfirmClear] = useState(false);
   const [clearing, setClearing] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const [reviewing, setReviewing] = useState(false);
+  const checkout = useCheckout();
+  const authenticated = sessionStatus === "authenticated" && user !== null;
 
   const remove = async (item: CartItem) => {
     setActionError(null);
@@ -56,7 +65,23 @@ export function CartView() {
   const busy = clearing || pendingIds.size > 0;
 
   let content;
-  if (status === "loading") {
+  if (checkout.status === "done" && checkout.order) {
+    content = <OrderConfirmation order={checkout.order} />;
+  } else if (reviewing && authenticated && cart.items.length > 0) {
+    content = (
+      <CheckoutReview
+        cart={cart}
+        processing={checkout.status === "processing"}
+        error={checkout.error}
+        retrySafe={checkout.retrySafe}
+        onConfirm={() => void checkout.confirm(cart)}
+        onBack={() => {
+          checkout.reset();
+          setReviewing(false);
+        }}
+      />
+    );
+  } else if (status === "loading") {
     content = <LoadingState label="Cargando tu carrito…" />;
   } else if (status === "error") {
     content = (
@@ -114,10 +139,10 @@ export function CartView() {
         </section>
 
         <CartSummary cart={cart}>
-          {sessionStatus === "authenticated" && user ? (
-            <p className="rounded-xl border border-night-600 bg-night-850 px-4 py-3 text-sm text-fog-300">
-              La confirmación de la compra estará disponible en el siguiente paso.
-            </p>
+          {authenticated ? (
+            <Button size="lg" fullWidth disabled={busy} onClick={() => setReviewing(true)}>
+              Continuar con la compra
+            </Button>
           ) : (
             <div className="flex flex-col gap-2">
               <ButtonLink href={loginHref("/carrito")} fullWidth size="lg">
