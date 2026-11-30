@@ -22,7 +22,7 @@ export function ActiveFilters({ chips, onRemove, onReset }: ActiveFiltersProps) 
             <button
               type="button"
               onClick={() => onRemove(chip)}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-volt-400/50 bg-volt-600/15 py-1 pl-3 pr-2 text-sm text-volt-200 transition-colors hover:border-volt-300 hover:bg-volt-600/25"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-400/50 bg-brand-600/15 py-1 pl-3 pr-2 text-sm text-brand-200 transition-colors hover:border-brand-300 hover:bg-brand-600/25"
             >
               {chip.label}
               <CloseIcon className="size-4" />

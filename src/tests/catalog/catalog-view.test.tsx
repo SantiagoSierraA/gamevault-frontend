@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CatalogView } from "@/app/(tienda)/catalogo/catalog-view";
+import { Providers } from "@/app/providers";
 import { AppError } from "@/lib/errors";
 import { mockCatalogService } from "@/mocks/adapters/catalog.mock";
 import { resetMockDb } from "@/mocks/db";
@@ -23,6 +24,14 @@ function stubCatalog(overrides: Partial<CatalogService> = {}) {
   setServicesForTesting({ dataSource: "mock", catalog: { ...mockCatalogService, ...overrides } });
 }
 
+function renderCatalog() {
+  return render(
+    <Providers>
+      <CatalogView />
+    </Providers>,
+  );
+}
+
 describe("<CatalogView />", () => {
   beforeEach(() => {
     resetMockDb();
@@ -35,7 +44,7 @@ describe("<CatalogView />", () => {
   it("muestra los resultados paginados y navega al combinar filtros", async () => {
     stubCatalog();
     const user = userEvent.setup();
-    render(<CatalogView />);
+    renderCatalog();
 
     expect(await screen.findByText("12 juegos encontrados")).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(12);
@@ -52,7 +61,7 @@ describe("<CatalogView />", () => {
     navigation.search = "?q=zzz&oferta=1&orden=title_asc";
     stubCatalog();
     const user = userEvent.setup();
-    render(<CatalogView />);
+    renderCatalog();
 
     expect(await screen.findByRole("heading", { name: "No encontramos juegos con esos criterios" })).toBeInTheDocument();
     const applied = screen.getByRole("region", { name: "Criterios aplicados" });
@@ -71,7 +80,7 @@ describe("<CatalogView />", () => {
       .mockImplementation((filters) => mockCatalogService.listGames(filters));
     stubCatalog({ listGames });
     const user = userEvent.setup();
-    render(<CatalogView />);
+    renderCatalog();
 
     expect(await screen.findByRole("heading", { name: "No pudimos cargar el catálogo" })).toBeInTheDocument();
     expect(screen.getByText(/No se pudo conectar con el servidor/)).toBeInTheDocument();
@@ -85,7 +94,7 @@ describe("<CatalogView />", () => {
     navigation.search = "?precio_min=30000&precio_max=1000";
     const listGames = vi.fn<CatalogService["listGames"]>();
     stubCatalog({ listGames });
-    render(<CatalogView />);
+    renderCatalog();
 
     expect(await screen.findByRole("heading", { name: "El rango de precio no es válido" })).toBeInTheDocument();
     expect(listGames).not.toHaveBeenCalled();

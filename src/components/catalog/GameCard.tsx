@@ -29,8 +29,8 @@ export function GameCard({ game, headingLevel: Heading = "h3", priority, actions
     <article
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-night-600/70",
-        "bg-night-800/80 transition duration-200 hover:-translate-y-0.5 hover:border-volt-400/60 hover:shadow-[var(--shadow-glow)]",
-        "has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-pulse-300 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+        "bg-night-800/80 transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/60 hover:shadow-[var(--shadow-glow)]",
+        "has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ice-300 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
         className,
       )}
     >
@@ -43,7 +43,7 @@ export function GameCard({ game, headingLevel: Heading = "h3", priority, actions
         />
         <div className="absolute left-2 top-2 flex gap-1.5">
           {game.hasActiveOffer ? (
-            <span className="rounded-md bg-volt-600 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
+            <span className="rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
               Oferta
             </span>
           ) : null}
@@ -53,7 +53,7 @@ export function GameCard({ game, headingLevel: Heading = "h3", priority, actions
 
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-col gap-1">
-          <p className="text-xs font-medium uppercase tracking-wider text-pulse-300">{game.platform}</p>
+          <p className="text-xs font-medium uppercase tracking-wider text-ice-300">{game.platform}</p>
           <Heading className="text-base font-semibold leading-snug">
             <Link
               href={gameHref(game.slug)}

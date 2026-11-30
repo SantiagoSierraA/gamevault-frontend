@@ -58,8 +58,8 @@ export function Pagination({ page, pages, hrefForPage, className }: PaginationPr
                 className={cn(
                   ITEM,
                   item === page
-                    ? "bg-volt-600 text-white"
-                    : "border border-night-600 text-fog-200 hover:border-pulse-400/60 hover:bg-night-750",
+                    ? "bg-brand-600 text-white"
+                    : "border border-night-600 text-fog-200 hover:border-ice-400/60 hover:bg-night-750",
                 )}
               >
                 {item}

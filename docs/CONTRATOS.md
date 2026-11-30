@@ -75,7 +75,7 @@ Orden (`sort`): `title_asc`, `title_desc`, `price_asc`, `price_desc`, `release_d
 - **Imágenes:** las rutas relativas (`/media/...`, modo desarrollo del backend) se resuelven contra
   `NEXT_PUBLIC_API_BASE_URL`. Si una imagen falta o no carga, se muestra un respaldo accesible.
 - **Reseñas:** solo lectura en este módulo. Los comentarios se muestran como texto plano (sin HTML).
-- **Acciones:** "Agregar al carrito" aparece deshabilitado con su motivo hasta el Módulo 3.
+- **Acciones:** "Agregar al carrito" en tarjetas y detalle (Módulo 3).
 
 ### Modo mock
 
@@ -86,3 +86,65 @@ Orden (`sort`): `title_asc`, `title_desc`, `price_asc`, `price_desc`, `release_d
 - Portadas y capturas: ilustraciones SVG propias en `public/mock`.
 - El escenario "Listas vacías" vacía el catálogo y las reseñas. "Falla de red" y "Error 500"
   muestran el error con opción de reintentar.
+
+## Módulo 3 · Carrito y compras (`CartService`, `OrderService`)
+
+### Carrito
+
+Funciona como invitado (cabecera `X-Cart-Token`) o con sesión (el carrito sale del JWT). Un JWT
+presente pero inválido responde `401`; no se trata como invitado.
+
+| Operación | Endpoint | Datos | Respuesta | Errores que representa la interfaz |
+|---|---|---|---|---|
+| `getCart` | `GET /cart` | `X-Cart-Token` opcional | `200 CartRead {items, subtotal, discount_total, total, cart_token}`; nunca crea un carrito | `401` · red / `5xx` con reintento |
+| `addItem` | `POST /cart/items` | `{game_id}` | `201 CartRead`; no duplica; un invitado sin token recibe `cart_token` | `404` juego inexistente o fuera de venta |
+| `removeItem` | `DELETE /cart/items/{game_id}` | — | `200 CartRead` | `401` · `422` |
+| `clear` | `DELETE /cart` | — | `204` sin cuerpo | `401` · `422` |
+| `merge` | `POST /cart/merge` | `Authorization: Bearer` + `X-Cart-Token` | `200 CartRead` de la cuenta | `401` · `403` |
+
+### Compras
+
+Todas las operaciones exigen sesión.
+
+| Operación | Endpoint | Datos | Respuesta | Errores que representa la interfaz |
+|---|---|---|---|---|
+| `checkout` | `POST /orders/checkout` | cabecera `Idempotency-Key` | `201 OrderDetail` en estado `paid`; misma clave → misma orden | `409` juego ya comprado o fuera de venta · `422` carrito vacío o sin clave · `401` · `403` |
+| `listOrders` | `GET /orders` | `page`, `size` | `200 OrderPage`, la más nueva primero | `401` · `403` · `422` |
+| `getOrder` | `GET /orders/{order_code}` | `order_code` (`GV-YYYYMMDD-XXXXXXXX`) | `200 OrderDetail` con precios congelados | `404` orden inexistente o de otra persona |
+
+### Decisiones de la interfaz
+
+- **El servidor manda:** precios, ofertas, subtotal, descuentos y total se muestran tal como los
+  entrega cada respuesta (`CartRead`, `OrderDetail`). La interfaz no suma ni descuenta nada.
+- **Token de invitado:** se guarda en `localStorage` (`gv:cart-token`) para conservar el carrito
+  entre recargas y pestañas. No identifica a la persona ni da acceso a su cuenta. Si el backend
+  entrega un `cart_token` nuevo (por ejemplo, porque el anterior ya no existía), se reemplaza.
+- **Fusión:** al pasar de invitado a una cuenta con un token guardado se llama a `POST /cart/merge`
+  y se informa el carrito resultante. La regla sin duplicados es del backend. Si la fusión falla,
+  el token se conserva y se ofrece reintentar. El backend no filtra juegos ya comprados al fusionar:
+  eso lo valida el checkout (`409`).
+- **Confirmación simulada:** revisión previa, estado de procesamiento y botón deshabilitado más un
+  guard contra doble clic. No hay pasarela de pago ni se piden datos de pago.
+- **Idempotencia:** se genera una `Idempotency-Key` (UUID) por intento de compra.
+  - Tras un resultado incierto (red, tiempo de espera o `5xx`) se reintenta con la **misma** clave,
+    así el servidor devuelve la misma orden y no cobra dos veces.
+  - Tras un rechazo definitivo (`409`, `422`) se descarta la clave y se recarga el carrito.
+  - Si cambia el contenido del carrito, se usa una clave nueva.
+- **Compra exitosa:** se muestran el código, la fecha, los juegos y los montos devueltos por el
+  servidor. La boleta se genera en segundo plano: `receipt_sent_at` puede llegar vacío al principio.
+- **Rutas:** `/compras/[id]` lleva el `order_code`. `/compras` y su detalle usan `RoleGate` solo
+  como protección visual; la autorización real es del backend (`401`, y `404` para órdenes ajenas).
+- **Fechas:** el backend entrega fechas UTC sin zona. Se interpretan como UTC y se muestran en la
+  hora local.
+
+### Modo mock
+
+- Carritos de invitado por token y carritos por cuenta, con las mismas reglas que `cart_service`.
+- 3 pedidos de demostración: 2 de `maria.torres@example.com` (Crimson Vanguard + Glass Kingdom,
+  y Frostwood Tales) y 1 del administrador (Copper Skies). Los juegos comprados forman la
+  biblioteca de cada cuenta: agregar uno de ellos y confirmar demuestra el `409`.
+- El checkout recalcula precios con la oferta vigente, crea la orden `paid`, vacía el carrito y
+  responde la misma orden si se repite la `Idempotency-Key`.
+- Escenarios: "Listas vacías" vacía el carrito y el historial; "Falla de red" y "Error 500"
+  muestran los errores recuperables; "Sesión expirada" responde `401` en las operaciones con sesión.
+- Es una simulación local: no demuestra cobros, persistencia ni seguridad reales.

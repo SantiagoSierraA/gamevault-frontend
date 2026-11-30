@@ -12,11 +12,11 @@ export default function AdminHomePage() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-volt-300">Panel de administración</p>
-        <h1 className="text-3xl font-bold">Administración</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">Panel de administración</p>
+        <h1 className="text-3xl">Administración</h1>
       </header>
       <EmptyState
-        icon={<ShieldIcon className="size-7 text-volt-300" />}
+        icon={<ShieldIcon className="size-7 text-brand-300" />}
         title="Acceso de administrador confirmado"
         description="El panel con la gestión del catálogo, usuarios y estadísticas se incorporará en el módulo de administración."
       />

@@ -29,7 +29,7 @@ export function GameCover({ src, alt, className, priority }: GameCoverProps) {
         aria-label={alt || undefined}
         aria-hidden={alt ? undefined : true}
         className={cn(
-          "grid place-items-center bg-gradient-to-br from-night-700 via-night-800 to-volt-800/40 text-fog-400",
+          "grid place-items-center bg-night-750 text-fog-400",
           className,
         )}
       >

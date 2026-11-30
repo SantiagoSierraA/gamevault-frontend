@@ -78,11 +78,11 @@ export function LoginView() {
       footer={
         <p>
           ¿No tienes cuenta?{" "}
-          <Link href="/registro" className="font-semibold text-volt-300 underline-offset-4 hover:underline">
+          <Link href="/registro" className="font-semibold text-brand-300 underline-offset-4 hover:underline">
             Crea una gratis
           </Link>
           . ¿Tienes un código pendiente?{" "}
-          <Link href="/verificar" className="font-semibold text-volt-300 underline-offset-4 hover:underline">
+          <Link href="/verificar" className="font-semibold text-brand-300 underline-offset-4 hover:underline">
             Verifica tu correo
           </Link>
           .

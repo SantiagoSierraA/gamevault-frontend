@@ -55,7 +55,7 @@ export function SessionControls({ layout = "inline", onNavigate }: SessionContro
   return (
     <div className={cn("flex items-center gap-3", stacked && "flex-col items-stretch")}>
       <div className="flex items-center gap-2.5" aria-label="Sesión activa">
-        <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-volt-600 to-pulse-500 text-sm font-bold text-white" aria-hidden="true">
+        <span className="grid size-9 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white" aria-hidden="true">
           {user.fullName.trim().charAt(0).toUpperCase() || <UserIcon className="size-4" />}
         </span>
         <span className="flex min-w-0 flex-col leading-tight">

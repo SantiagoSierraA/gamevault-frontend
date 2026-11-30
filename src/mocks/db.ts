@@ -8,6 +8,7 @@ import {
   type MockOfferRecord,
   type MockReviewRecord,
 } from "@/mocks/data/catalog";
+import { MOCK_ORDERS, type MockOrderRecord } from "@/mocks/data/orders";
 import { MOCK_USERS, type MockUserRecord } from "@/mocks/data/users";
 import type { Category } from "@/types/catalog";
 
@@ -40,6 +41,12 @@ export interface MockDatabase {
   games: MockGameRecord[];
   offers: MockOfferRecord[];
   reviews: MockReviewRecord[];
+  /** Carritos de invitado por token (ids de juego, en orden de agregado). */
+  guestCarts: Record<string, number[]>;
+  /** Carritos de cuentas por id de usuario. */
+  userCarts: Record<number, number[]>;
+  /** Órdenes pagadas; sus ítems definen la biblioteca de cada cuenta. */
+  orders: MockOrderRecord[];
   /** Epoch en ms en que se sembraron los datos: ancla las ventanas relativas de las ofertas. */
   seededAt: number;
 }
@@ -54,6 +61,9 @@ function createSeed(): MockDatabase {
     games: MOCK_GAMES.map((game) => ({ ...game, categories: [...game.categories] })),
     offers: MOCK_OFFERS.map((offer) => ({ ...offer })),
     reviews: MOCK_REVIEWS.map((review) => ({ ...review })),
+    guestCarts: {},
+    userCarts: {},
+    orders: MOCK_ORDERS.map((order) => ({ ...order, items: order.items.map((item) => ({ ...item })) })),
     seededAt: Date.now(),
   };
 }

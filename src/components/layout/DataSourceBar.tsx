@@ -19,8 +19,8 @@ export function DataSourceBar() {
 
   if (!isMock) {
     return (
-      <div className="border-b border-pulse-500/30 bg-pulse-500/10">
-        <p className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-1.5 text-xs text-pulse-200 sm:px-6 lg:px-8">
+      <div className="border-b border-ice-500/30 bg-ice-500/10">
+        <p className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-1.5 text-xs text-ice-200 sm:px-6 lg:px-8">
           <ServerIcon className="size-4 shrink-0" />
           <span>
             <strong className="font-semibold">Modo API</strong> · datos reales del backend FastAPI en{" "}

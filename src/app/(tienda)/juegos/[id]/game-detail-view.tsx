@@ -88,15 +88,15 @@ export function GameDetailView() {
         <div className="flex flex-col gap-6">
           <header className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-pulse-300">{detail.platform}</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-ice-300">{detail.platform}</span>
               <ClassificationBadge slug={detail.slug} />
               {detail.hasActiveOffer ? (
-                <span className="rounded-md bg-volt-600 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
+                <span className="rounded-md bg-brand-600 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
                   Oferta vigente
                 </span>
               ) : null}
             </div>
-            <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{detail.title}</h1>
+            <h1 className="text-3xl leading-tight sm:text-4xl">{detail.title}</h1>
             {detail.ratingAverage !== null && detail.ratingCount > 0 ? (
               <a href="#resenas" className="inline-flex w-fit items-center gap-2 text-sm text-fog-300 hover:text-fog-100">
                 <RatingStars value={detail.ratingAverage} />
@@ -124,13 +124,13 @@ export function GameDetailView() {
 
           {detail.categories.length ? (
             <div className="flex flex-col gap-2">
-              <h2 className="text-sm font-semibold text-fog-300">Categorías</h2>
+              <h2 className="font-sans text-sm font-semibold text-fog-300">Categorías</h2>
               <ul className="flex flex-wrap gap-2">
                 {detail.categories.map((category) => (
                   <li key={category.slug}>
                     <Link
                       href={`/catalogo?categoria=${encodeURIComponent(category.slug)}`}
-                      className="inline-flex min-h-9 items-center rounded-full border border-night-500 px-3 text-sm text-fog-200 hover:border-pulse-400/70 hover:text-fog-50"
+                      className="inline-flex min-h-9 items-center rounded-full border border-night-500 px-3 text-sm text-fog-200 hover:border-ice-400/70 hover:text-fog-50"
                     >
                       {category.name}
                     </Link>
@@ -144,7 +144,7 @@ export function GameDetailView() {
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section aria-labelledby="acerca" className="flex flex-col gap-4">
-          <h2 id="acerca" className="text-2xl font-bold">
+          <h2 id="acerca" className="text-2xl">
             Acerca del juego
           </h2>
           <p className="whitespace-pre-line leading-relaxed text-fog-200">
@@ -152,7 +152,7 @@ export function GameDetailView() {
           </p>
         </section>
         <section aria-labelledby="ficha" className="flex flex-col gap-4">
-          <h2 id="ficha" className="text-2xl font-bold">
+          <h2 id="ficha" className="text-2xl">
             Ficha técnica
           </h2>
           <dl className="surface divide-y divide-night-600/60 px-5">

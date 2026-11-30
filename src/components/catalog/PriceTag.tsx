@@ -29,7 +29,7 @@ export function PriceTag({ basePrice, finalPrice, discountPercent, hasActiveOffe
             −{discountPercent}%
           </span>
         ) : null}
-        <span className={cn("font-display font-bold text-fog-50", size === "lg" ? "text-3xl" : "text-lg")}>
+        <span className={cn("font-display font-semibold text-fog-50", size === "lg" ? "text-3xl" : "text-lg")}>
           {formatPrice(finalPrice)}
         </span>
         {onOffer ? (
