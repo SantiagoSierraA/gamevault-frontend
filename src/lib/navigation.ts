@@ -14,6 +14,7 @@ export interface NavItem {
 export const STORE_NAV: NavItem[] = [
   { href: "/", label: "Inicio", audience: "all" },
   { href: "/catalogo", label: "Catálogo", audience: "all" },
+  { href: "/biblioteca", label: "Biblioteca", audience: ["user", "admin"] },
   { href: "/compras", label: "Mis compras", audience: ["user", "admin"] },
   { href: "/admin", label: "Administración", audience: ["admin"] },
 ];
