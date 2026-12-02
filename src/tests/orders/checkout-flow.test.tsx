@@ -9,7 +9,7 @@ import { tokenStore } from "@/lib/token-store";
 import { mockAuthService } from "@/mocks/adapters/auth.mock";
 import { mockCartService } from "@/mocks/adapters/cart.mock";
 import { mockOrderService } from "@/mocks/adapters/order.mock";
-import { resetMockDb } from "@/mocks/db";
+import { getMockDb, resetMockDb } from "@/mocks/db";
 import { setMockScenario } from "@/mocks/scenarios";
 import { setServicesForTesting } from "@/services";
 import type { OrderService } from "@/services/orders/order.service";
@@ -41,6 +41,8 @@ async function renderCartWith(gameId: number) {
 describe("Confirmación de compra", () => {
   beforeEach(() => {
     resetMockDb();
+    // Sin el carrito inicial de la cuenta.
+    getMockDb().userCarts = {};
     tokenStore.clear();
     cartTokenStore.clear();
     setMockScenario("normal");

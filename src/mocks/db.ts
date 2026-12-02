@@ -64,7 +64,8 @@ function createSeed(): MockDatabase {
     offers: MOCK_OFFERS.map((offer) => ({ ...offer })),
     reviews: MOCK_REVIEWS.map((review) => ({ ...review })),
     guestCarts: {},
-    userCarts: {},
+    // El modo mock pide 1 juego en el carrito inicial.
+    userCarts: { 2: [6] },
     orders: MOCK_ORDERS.map((order) => ({ ...order, items: order.items.map((item) => ({ ...item })) })),
     wishlists: Object.fromEntries(
       Object.entries(MOCK_WISHLISTS).map(([userId, entries]) => [userId, entries.map((entry) => ({ ...entry }))]),

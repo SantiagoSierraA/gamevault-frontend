@@ -10,7 +10,7 @@ import { AppError } from "@/lib/errors";
 import { tokenStore } from "@/lib/token-store";
 import { mockAuthService } from "@/mocks/adapters/auth.mock";
 import { mockCartService } from "@/mocks/adapters/cart.mock";
-import { resetMockDb } from "@/mocks/db";
+import { getMockDb, resetMockDb } from "@/mocks/db";
 import { setMockScenario } from "@/mocks/scenarios";
 import { setServicesForTesting } from "@/services";
 import type { CartService } from "@/services/cart/cart.service";
@@ -53,6 +53,8 @@ async function prepareCarts() {
 describe("Fusión del carrito al iniciar sesión", () => {
   beforeEach(async () => {
     resetMockDb();
+    // Sin el carrito inicial de la cuenta.
+    getMockDb().userCarts = {};
     tokenStore.clear();
     cartTokenStore.clear();
     setMockScenario("normal");

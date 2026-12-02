@@ -3,7 +3,7 @@ import { cartTokenStore } from "@/lib/cart-token";
 import { tokenStore } from "@/lib/token-store";
 import { mockAuthService } from "@/mocks/adapters/auth.mock";
 import { mockCartService } from "@/mocks/adapters/cart.mock";
-import { resetMockDb } from "@/mocks/db";
+import { getMockDb, resetMockDb } from "@/mocks/db";
 import { setMockScenario } from "@/mocks/scenarios";
 
 /** Contrato CartService cumplido por el adaptador mock (reglas de cart_service del backend). */
@@ -20,6 +20,8 @@ async function loginAsMaria() {
 describe("Adaptador mock del carrito", () => {
   beforeEach(() => {
     resetMockDb();
+    // Sin el carrito inicial de la cuenta.
+    getMockDb().userCarts = {};
     tokenStore.clear();
     cartTokenStore.clear();
     setMockScenario("normal");
