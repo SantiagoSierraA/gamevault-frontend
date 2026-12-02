@@ -4,6 +4,7 @@ import { mockCartService } from "@/mocks/adapters/cart.mock";
 import { mockCatalogService } from "@/mocks/adapters/catalog.mock";
 import { mockLibraryService } from "@/mocks/adapters/library.mock";
 import { mockOrderService } from "@/mocks/adapters/order.mock";
+import { mockWishlistService } from "@/mocks/adapters/wishlist.mock";
 import { apiAuthService } from "@/services/auth/auth.api";
 import type { AuthService } from "@/services/auth/auth.service";
 import { apiCartService } from "@/services/cart/cart.api";
@@ -14,6 +15,8 @@ import { apiLibraryService } from "@/services/library/library.api";
 import type { LibraryService } from "@/services/library/library.service";
 import { apiOrderService } from "@/services/orders/order.api";
 import type { OrderService } from "@/services/orders/order.service";
+import { apiWishlistService } from "@/services/wishlist/wishlist.api";
+import type { WishlistService } from "@/services/wishlist/wishlist.service";
 
 /**
  * Fábrica de servicios: el ÚNICO lugar que decide qué adaptador responde cada contrato.
@@ -27,6 +30,7 @@ export interface Services {
   cart: CartService;
   orders: OrderService;
   library: LibraryService;
+  wishlist: WishlistService;
 }
 
 const ADAPTERS: Record<DataSource, Omit<Services, "dataSource">> = {
@@ -36,6 +40,7 @@ const ADAPTERS: Record<DataSource, Omit<Services, "dataSource">> = {
     cart: mockCartService,
     orders: mockOrderService,
     library: mockLibraryService,
+    wishlist: mockWishlistService,
   },
   api: {
     auth: apiAuthService,
@@ -43,6 +48,7 @@ const ADAPTERS: Record<DataSource, Omit<Services, "dataSource">> = {
     cart: apiCartService,
     orders: apiOrderService,
     library: apiLibraryService,
+    wishlist: apiWishlistService,
   },
 };
 
@@ -60,4 +66,4 @@ export function setServicesForTesting(services: (Partial<Services> & Pick<Servic
   cached = services ? { ...ADAPTERS.mock, ...services } : null;
 }
 
-export type { AuthService, CartService, CatalogService, LibraryService, OrderService };
+export type { AuthService, CartService, CatalogService, LibraryService, OrderService, WishlistService };

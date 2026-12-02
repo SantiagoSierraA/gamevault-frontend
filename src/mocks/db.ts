@@ -10,6 +10,7 @@ import {
 } from "@/mocks/data/catalog";
 import { MOCK_ORDERS, type MockOrderRecord } from "@/mocks/data/orders";
 import { MOCK_USERS, type MockUserRecord } from "@/mocks/data/users";
+import { MOCK_WISHLISTS, type MockWishlistRecord } from "@/mocks/data/wishlist";
 import type { Category } from "@/types/catalog";
 
 /**
@@ -47,6 +48,7 @@ export interface MockDatabase {
   userCarts: Record<number, number[]>;
   /** Órdenes pagadas; sus ítems definen la biblioteca de cada cuenta. */
   orders: MockOrderRecord[];
+  wishlists: Record<number, MockWishlistRecord[]>;
   /** Epoch en ms en que se sembraron los datos: ancla las ventanas relativas de las ofertas. */
   seededAt: number;
 }
@@ -64,6 +66,9 @@ function createSeed(): MockDatabase {
     guestCarts: {},
     userCarts: {},
     orders: MOCK_ORDERS.map((order) => ({ ...order, items: order.items.map((item) => ({ ...item })) })),
+    wishlists: Object.fromEntries(
+      Object.entries(MOCK_WISHLISTS).map(([userId, entries]) => [userId, entries.map((entry) => ({ ...entry }))]),
+    ),
     seededAt: Date.now(),
   };
 }
