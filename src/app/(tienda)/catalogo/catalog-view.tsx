@@ -10,6 +10,7 @@ import { GameCard, GameGrid, GameGridSkeleton } from "@/components/catalog/GameC
 import { Pagination } from "@/components/catalog/Pagination";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { FilterIcon } from "@/components/ui/icons";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { EmptyState, ErrorState } from "@/components/ui/States";
 import { inputClasses } from "@/components/ui/TextField";
 import { useCategories, useGames } from "@/hooks/use-catalog";
@@ -150,7 +151,12 @@ export function CatalogView() {
                     <GameCard
                       game={game}
                       priority={index < 4}
-                      actions={<AddToCartButton gameId={game.id} title={game.title} size="sm" fullWidth />}
+                      actions={
+                        <>
+                          <AddToCartButton gameId={game.id} title={game.title} size="sm" fullWidth className="min-w-0 flex-1" />
+                          <WishlistButton gameId={game.id} title={game.title} size="sm" compact />
+                        </>
+                      }
                     />
                   </li>
                 ))}
