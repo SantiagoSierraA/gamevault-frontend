@@ -4,6 +4,7 @@ import { mockCartService } from "@/mocks/adapters/cart.mock";
 import { mockCatalogService } from "@/mocks/adapters/catalog.mock";
 import { mockLibraryService } from "@/mocks/adapters/library.mock";
 import { mockOrderService } from "@/mocks/adapters/order.mock";
+import { mockReviewService } from "@/mocks/adapters/review.mock";
 import { mockWishlistService } from "@/mocks/adapters/wishlist.mock";
 import { apiAuthService } from "@/services/auth/auth.api";
 import type { AuthService } from "@/services/auth/auth.service";
@@ -15,6 +16,8 @@ import { apiLibraryService } from "@/services/library/library.api";
 import type { LibraryService } from "@/services/library/library.service";
 import { apiOrderService } from "@/services/orders/order.api";
 import type { OrderService } from "@/services/orders/order.service";
+import { apiReviewService } from "@/services/reviews/review.api";
+import type { ReviewService } from "@/services/reviews/review.service";
 import { apiWishlistService } from "@/services/wishlist/wishlist.api";
 import type { WishlistService } from "@/services/wishlist/wishlist.service";
 
@@ -31,6 +34,7 @@ export interface Services {
   orders: OrderService;
   library: LibraryService;
   wishlist: WishlistService;
+  reviews: ReviewService;
 }
 
 const ADAPTERS: Record<DataSource, Omit<Services, "dataSource">> = {
@@ -41,6 +45,7 @@ const ADAPTERS: Record<DataSource, Omit<Services, "dataSource">> = {
     orders: mockOrderService,
     library: mockLibraryService,
     wishlist: mockWishlistService,
+    reviews: mockReviewService,
   },
   api: {
     auth: apiAuthService,
@@ -49,6 +54,7 @@ const ADAPTERS: Record<DataSource, Omit<Services, "dataSource">> = {
     orders: apiOrderService,
     library: apiLibraryService,
     wishlist: apiWishlistService,
+    reviews: apiReviewService,
   },
 };
 
@@ -66,4 +72,12 @@ export function setServicesForTesting(services: (Partial<Services> & Pick<Servic
   cached = services ? { ...ADAPTERS.mock, ...services } : null;
 }
 
-export type { AuthService, CartService, CatalogService, LibraryService, OrderService, WishlistService };
+export type {
+  AuthService,
+  CartService,
+  CatalogService,
+  LibraryService,
+  OrderService,
+  ReviewService,
+  WishlistService,
+};
