@@ -21,8 +21,8 @@ export function useGame(slug: string) {
   return useResource(`game:${slug}`, (signal) => getServices().catalog.getGame(slug, signal));
 }
 
-export function useReviews(slug: string | null, page: number, size: number) {
-  return useResource(slug ? `reviews:${slug}:${page}:${size}` : null, (signal) =>
+export function useReviews(slug: string | null, page: number, size: number, version = 0) {
+  return useResource(slug ? `reviews:${slug}:${page}:${size}:${version}` : null, (signal) =>
     getServices().catalog.listReviews(slug as string, page, size, signal),
   );
 }

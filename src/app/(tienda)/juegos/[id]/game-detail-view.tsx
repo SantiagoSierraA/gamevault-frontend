@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useState } from "react";
 import { ClassificationBadge } from "@/components/catalog/ClassificationBadge";
 import { GameActions } from "@/components/catalog/GameActions";
 import { GameGallery } from "@/components/catalog/GameGallery";
 import { PriceTag } from "@/components/catalog/PriceTag";
 import { RatingStars } from "@/components/catalog/RatingStars";
 import { ReviewList } from "@/components/catalog/ReviewList";
+import { ReviewForm } from "@/components/reviews/ReviewForm";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/States";
@@ -20,6 +22,8 @@ export function GameDetailView() {
   const params = useParams<{ id: string }>();
   const slug = decodeURIComponent(params.id ?? "");
   const game = useGame(slug);
+  // Al publicar se cambia para volver a pedir las reseñas.
+  const [reviewsVersion, setReviewsVersion] = useState(0);
 
   if (game.status === "loading" || game.status === "idle") {
     return <LoadingState label="Cargando juego…" className="flex-1" />;
@@ -171,7 +175,18 @@ export function GameDetailView() {
         </section>
       </div>
 
-      <ReviewList slug={detail.slug} ratingAverage={detail.ratingAverage} ratingCount={detail.ratingCount} />
+      <ReviewList
+        version={reviewsVersion}
+        slug={detail.slug}
+        ratingAverage={detail.ratingAverage}
+        ratingCount={detail.ratingCount}
+      >
+        <ReviewForm
+          gameId={detail.id}
+          title={detail.title}
+          onPublished={() => setReviewsVersion((value) => value + 1)}
+        />
+      </ReviewList>
     </div>
   );
 }
