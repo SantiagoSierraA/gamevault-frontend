@@ -33,3 +33,10 @@ export function useAdminDashboard() {
     };
   });
 }
+
+/** `version` se cambia tras eliminar o restaurar para volver a pedir la página. */
+export function useAdminGames(q: string, page: number, size: number, version: number) {
+  return useResource(`admin:games:${q}:${page}:${size}:${version}`, (signal) =>
+    getServices().admin.listGames({ q, page, size }, signal),
+  );
+}
