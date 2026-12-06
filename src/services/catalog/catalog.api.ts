@@ -79,14 +79,14 @@ export function resolveMediaUrl(url: string | null): string | null {
   return null;
 }
 
-const mapCategory = (dto: CategoryDto): Category => ({
+export const mapCategory = (dto: CategoryDto): Category => ({
   id: dto.id,
   name: dto.name,
   slug: dto.slug,
   description: dto.description,
 });
 
-const mapImage = (dto: GameImageDto): GameImage => ({
+export const mapImage = (dto: GameImageDto): GameImage => ({
   id: dto.id,
   url: resolveMediaUrl(dto.url) ?? "",
   isCover: dto.is_cover,

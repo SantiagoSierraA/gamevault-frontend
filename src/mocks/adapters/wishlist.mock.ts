@@ -1,6 +1,7 @@
 import { AppError } from "@/lib/errors";
 import type { MockGameRecord } from "@/mocks/data/catalog";
 import { getMockDb, saveMockDb } from "@/mocks/db";
+import { isForSale } from "@/mocks/games";
 import { activeDiscount, effectivePrice } from "@/mocks/pricing";
 import { isEmptyScenario, simulateRequest } from "@/mocks/runtime";
 import { requireMockUser } from "@/mocks/session";
@@ -36,7 +37,7 @@ export const mockWishlistService: WishlistService = {
     const db = getMockDb();
     return (db.wishlists[user.id] ?? [])
       .map((entry) => ({ entry, game: db.games.find((game) => game.id === entry.gameId) }))
-      .filter((row): row is { entry: typeof row.entry; game: MockGameRecord } => Boolean(row.game?.isActive))
+      .filter((row): row is { entry: typeof row.entry; game: MockGameRecord } => Boolean(row.game && isForSale(row.game)))
       .sort((a, b) => b.entry.addedAt.localeCompare(a.entry.addedAt))
       .map(({ entry, game }) => toItem(game, entry.addedAt));
   },
@@ -46,7 +47,7 @@ export const mockWishlistService: WishlistService = {
     const user = requireMockUser();
     const db = getMockDb();
     const game = db.games.find((candidate) => candidate.id === gameId);
-    if (!game || !game.isActive) throw AppError.http(404, "Juego no encontrado.", { code: "not_found" });
+    if (!game || !isForSale(game)) throw AppError.http(404, "Juego no encontrado.", { code: "not_found" });
     const list = db.wishlists[user.id] ?? [];
     if (list.some((entry) => entry.gameId === gameId)) {
       throw AppError.http(409, "Este juego ya esta en tu wishlist.", { code: "conflict" });

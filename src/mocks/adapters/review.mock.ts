@@ -1,5 +1,6 @@
 import { AppError } from "@/lib/errors";
 import { getMockDb, saveMockDb } from "@/mocks/db";
+import { isForSale } from "@/mocks/games";
 import { simulateRequest } from "@/mocks/runtime";
 import { requireMockUser } from "@/mocks/session";
 import type { ReviewService } from "@/services/reviews/review.service";
@@ -30,7 +31,7 @@ export const mockReviewService: ReviewService = {
 
     const db = getMockDb();
     const game = db.games.find((candidate) => candidate.id === gameId);
-    if (!game || !game.isActive) throw AppError.http(404, "Juego no encontrado.", { code: "not_found" });
+    if (!game || !isForSale(game)) throw AppError.http(404, "Juego no encontrado.", { code: "not_found" });
 
     const owns = db.orders.some(
       (order) => order.userId === user.id && order.items.some((item) => item.gameId === gameId),

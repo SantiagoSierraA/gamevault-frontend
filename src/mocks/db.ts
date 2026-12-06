@@ -4,6 +4,7 @@ import {
   MOCK_GAMES,
   MOCK_OFFERS,
   MOCK_REVIEWS,
+  type MockCategoryRecord,
   type MockGameRecord,
   type MockOfferRecord,
   type MockReviewRecord,
@@ -11,7 +12,6 @@ import {
 import { MOCK_ORDERS, type MockOrderRecord } from "@/mocks/data/orders";
 import { MOCK_USERS, type MockUserRecord } from "@/mocks/data/users";
 import { MOCK_WISHLISTS, type MockWishlistRecord } from "@/mocks/data/wishlist";
-import type { Category } from "@/types/catalog";
 
 /**
  * "Base de datos" del modo mock. Vive en memoria y se respalda en localStorage para que la
@@ -38,7 +38,7 @@ export interface MockDatabase {
   tokens: Record<string, MockTokenRecord>;
   revokedTokens: string[];
   verifications: Record<string, MockVerificationRecord>;
-  categories: Category[];
+  categories: MockCategoryRecord[];
   games: MockGameRecord[];
   offers: MockOfferRecord[];
   reviews: MockReviewRecord[];
