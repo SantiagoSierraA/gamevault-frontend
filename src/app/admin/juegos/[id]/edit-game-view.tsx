@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { GameForm } from "@/components/admin/GameForm";
+import { ImageUploader } from "@/components/admin/ImageUploader";
 import { gameStatus, StatusBadge } from "@/components/admin/StatusBadge";
 import { Alert } from "@/components/ui/Alert";
 import { ArrowLeftIcon } from "@/components/ui/icons";
@@ -71,6 +72,7 @@ export function EditGameView() {
             setVersion((current) => current + 1);
           }}
         />
+        <ImageUploader key={game.data.id} gameId={game.data.id} gameTitle={game.data.title} initialImages={game.data.images} />
       </>
     );
   }
