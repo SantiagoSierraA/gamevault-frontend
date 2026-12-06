@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { gameStatus, StatusBadge } from "@/components/admin/StatusBadge";
 import { CatalogSearchForm } from "@/components/catalog/CatalogSearchForm";
 import { Pagination } from "@/components/catalog/Pagination";
 import { Alert } from "@/components/ui/Alert";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { GamepadIcon, RefreshIcon, TrashIcon } from "@/components/ui/icons";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/States";
@@ -90,7 +91,9 @@ export function AdminGamesView() {
             return (
               <li key={game.id} className="surface flex flex-wrap items-center gap-x-4 gap-y-3 p-4">
                 <div className="flex min-w-0 flex-1 basis-60 flex-col gap-1">
-                  <span className="truncate font-semibold text-fog-50">{game.title}</span>
+                  <Link href={`/admin/juegos/${game.id}`} className="truncate font-semibold text-fog-50 hover:underline">
+                    {game.title}
+                  </Link>
                   <span className="text-sm text-fog-400">
                     {game.platform} · {formatPrice(game.basePrice)} · {game.slug}
                   </span>
@@ -133,9 +136,12 @@ export function AdminGamesView() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl">Juegos</h1>
-        <p className="text-fog-300">Todo el catálogo, incluidos los juegos inactivos y eliminados.</p>
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-3xl">Juegos</h1>
+          <p className="text-fog-300">Todo el catálogo, incluidos los juegos inactivos y eliminados.</p>
+        </div>
+        <ButtonLink href="/admin/juegos/nuevo">Nuevo juego</ButtonLink>
       </header>
       <CatalogSearchForm key={q} value={q} onSearch={(next) => router.push(gamesHref(next.trim(), 1))} />
       {feedback ? <Alert tone={feedback.tone}>{feedback.text}</Alert> : null}

@@ -40,3 +40,13 @@ export function useAdminGames(q: string, page: number, size: number, version: nu
     getServices().admin.listGames({ q, page, size }, signal),
   );
 }
+
+export function useAdminGame(id: number | null, version: number) {
+  return useResource(id ? `admin:game:${id}:${version}` : null, (signal) =>
+    getServices().admin.getGame(id as number, signal),
+  );
+}
+
+export function useAdminCategories(version = 0) {
+  return useResource(`admin:categories:${version}`, (signal) => getServices().admin.listCategories(signal));
+}
