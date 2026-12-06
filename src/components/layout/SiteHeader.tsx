@@ -49,7 +49,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Logo />
 
-        <nav aria-label="Navegación principal" className="ml-6 hidden md:block">
+        <nav aria-label="Navegación principal" className="ml-6 hidden lg:block">
           <ul className="flex items-center gap-1">
             {items.map((item) => {
               const active = isActivePath(pathname, item.href);
@@ -59,7 +59,7 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                      "relative whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                       active ? "text-fog-50" : "text-fog-300 hover:text-fog-50",
                       active &&
                         "after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:rounded-full after:bg-brand-400",
@@ -75,14 +75,14 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2">
           <CartLink />
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <SessionControls />
           </div>
         </div>
 
         <button
           type="button"
-          className="grid size-11 place-items-center rounded-xl text-fog-200 hover:bg-night-700 md:hidden"
+          className="grid size-11 place-items-center rounded-xl text-fog-200 hover:bg-night-700 lg:hidden"
           aria-expanded={menuOpen}
           aria-controls={menuId}
           aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
@@ -95,7 +95,7 @@ export function SiteHeader() {
       <div
         id={menuId}
         hidden={!menuOpen}
-        className="border-t border-night-600/60 bg-night-850 px-4 pb-5 pt-3 md:hidden"
+        className="border-t border-night-600/60 bg-night-850 px-4 pb-5 pt-3 lg:hidden"
       >
         <nav aria-label="Navegación principal (móvil)">
           <ul className="flex flex-col gap-1">

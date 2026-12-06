@@ -57,6 +57,12 @@ export interface Review {
   updatedAt: string;
 }
 
+export interface ReviewInput {
+  rating: number;
+  /** null si no hay comentario. */
+  comment: string | null;
+}
+
 /** Sobre de paginación común (`GamePage`, `ReviewPage`, ...). */
 export interface Page<T> {
   items: T[];

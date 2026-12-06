@@ -69,6 +69,7 @@ export function SessionControls({ layout = "inline", onNavigate }: SessionContro
         onClick={() => setConfirming(true)}
         icon={<LogOutIcon className="size-4" />}
         fullWidth={stacked}
+        className="whitespace-nowrap"
       >
         Cerrar sesión
       </Button>

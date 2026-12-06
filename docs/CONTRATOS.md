@@ -148,3 +148,43 @@ Todas las operaciones exigen sesión.
 - Escenarios: "Listas vacías" vacía el carrito y el historial; "Falla de red" y "Error 500"
   muestran los errores recuperables; "Sesión expirada" responde `401` en las operaciones con sesión.
 - Es una simulación local: no demuestra cobros, persistencia ni seguridad reales.
+
+## Módulo 4 · Biblioteca y personalización (`LibraryService`, `WishlistService`, `ReviewService`)
+
+Todas las operaciones exigen sesión: `401` sin sesión válida y `403` si la cuenta está suspendida.
+La lectura pública de reseñas sigue en `CatalogService.listReviews`.
+
+| Operación | Endpoint | Datos | Respuesta | Errores que representa la interfaz |
+|---|---|---|---|---|
+| `getLibrary` | `GET /me/library` | — | `200 LibraryItemRead[] {game_id, title, slug, platform, acquired_at, order_code}`, la compra más reciente primero | `401` · `403` · red / `5xx` con reintento |
+| `getWishlist` | `GET /me/wishlist` | — | `200 WishlistItemRead[]` con precios vigentes; solo juegos a la venta, el más reciente primero | `401` · `403` · red / `5xx` con reintento |
+| `add` | `POST /me/wishlist/{game_id}` | — | `201 WishlistItemRead` | `404` juego fuera de venta · `409` ya estaba en la lista |
+| `remove` | `DELETE /me/wishlist/{game_id}` | — | `204` sin cuerpo | `404` no estaba en la lista |
+| `createReview` | `POST /games/{game_id}/reviews` | `{rating: 1-5, comment?: ≤ 2000}` | `201 ReviewRead` | `403` sin el juego en la biblioteca · `409` reseña ya publicada · `404` · `422` |
+
+### Decisiones de la interfaz
+
+- **Biblioteca:** `/biblioteca` muestra los juegos comprados con su fecha y el pedido de origen.
+  Sin juegos ofrece ir al catálogo. El backend no entrega portada en esta respuesta.
+- **Deseados con respuesta inmediata:** el corazón cambia al instante y se reconcilia con el servicio.
+  - Si el servidor confirma, se usa el ítem que devolvió (con su precio vigente).
+  - Un `409` al agregar o un `404` al quitar significan que el cambio ya estaba hecho: se recarga la lista.
+  - Cualquier otro error revierte el cambio y muestra el motivo junto al botón.
+- **Sin sesión:** el botón de deseados y el formulario de reseña explican que hace falta iniciar
+  sesión y llevan al login con regreso a la página actual.
+- **Evidencia de compra:** el formulario de reseña solo aparece si la biblioteca contiene el juego.
+  Si no, se explica por qué. Es una restricción visual: el servidor vuelve a validar la propiedad.
+- **Rechazos del servidor:** si el backend rechaza la reseña (`403`, `409` u otra regla), se muestra
+  su mensaje, se conservan el puntaje y el comentario, y los errores `422` se asignan a su campo.
+- **Rutas:** `/biblioteca` y `/deseados` usan `RoleGate` solo como protección visual.
+
+### Modo mock
+
+- La biblioteca se arma con los pedidos pagados de la cuenta: María tiene Crimson Vanguard,
+  Glass Kingdom y Frostwood Tales.
+- María parte con 2 juegos en deseados (Iron Circuit, con oferta, y Silver Horizon) y 1 en el
+  carrito (Nightfall Drift).
+- María ya reseñó Crimson Vanguard y Glass Kingdom (`409`). Puede reseñar Frostwood Tales (`201`),
+  y cualquier juego que no compró responde `403`.
+- Escenarios: "Listas vacías" vacía biblioteca y deseados; "Falla de red", "Error 500" y
+  "Sesión expirada" muestran los errores recuperables y el `401`.

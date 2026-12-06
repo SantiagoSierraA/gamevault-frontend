@@ -2,15 +2,24 @@ import { getConfig, type DataSource } from "@/lib/config";
 import { mockAuthService } from "@/mocks/adapters/auth.mock";
 import { mockCartService } from "@/mocks/adapters/cart.mock";
 import { mockCatalogService } from "@/mocks/adapters/catalog.mock";
+import { mockLibraryService } from "@/mocks/adapters/library.mock";
 import { mockOrderService } from "@/mocks/adapters/order.mock";
+import { mockReviewService } from "@/mocks/adapters/review.mock";
+import { mockWishlistService } from "@/mocks/adapters/wishlist.mock";
 import { apiAuthService } from "@/services/auth/auth.api";
 import type { AuthService } from "@/services/auth/auth.service";
 import { apiCartService } from "@/services/cart/cart.api";
 import type { CartService } from "@/services/cart/cart.service";
 import { apiCatalogService } from "@/services/catalog/catalog.api";
 import type { CatalogService } from "@/services/catalog/catalog.service";
+import { apiLibraryService } from "@/services/library/library.api";
+import type { LibraryService } from "@/services/library/library.service";
 import { apiOrderService } from "@/services/orders/order.api";
 import type { OrderService } from "@/services/orders/order.service";
+import { apiReviewService } from "@/services/reviews/review.api";
+import type { ReviewService } from "@/services/reviews/review.service";
+import { apiWishlistService } from "@/services/wishlist/wishlist.api";
+import type { WishlistService } from "@/services/wishlist/wishlist.service";
 
 /**
  * Fábrica de servicios: el ÚNICO lugar que decide qué adaptador responde cada contrato.
@@ -23,11 +32,30 @@ export interface Services {
   catalog: CatalogService;
   cart: CartService;
   orders: OrderService;
+  library: LibraryService;
+  wishlist: WishlistService;
+  reviews: ReviewService;
 }
 
 const ADAPTERS: Record<DataSource, Omit<Services, "dataSource">> = {
-  mock: { auth: mockAuthService, catalog: mockCatalogService, cart: mockCartService, orders: mockOrderService },
-  api: { auth: apiAuthService, catalog: apiCatalogService, cart: apiCartService, orders: apiOrderService },
+  mock: {
+    auth: mockAuthService,
+    catalog: mockCatalogService,
+    cart: mockCartService,
+    orders: mockOrderService,
+    library: mockLibraryService,
+    wishlist: mockWishlistService,
+    reviews: mockReviewService,
+  },
+  api: {
+    auth: apiAuthService,
+    catalog: apiCatalogService,
+    cart: apiCartService,
+    orders: apiOrderService,
+    library: apiLibraryService,
+    wishlist: apiWishlistService,
+    reviews: apiReviewService,
+  },
 };
 
 let cached: Services | null = null;
@@ -44,4 +72,12 @@ export function setServicesForTesting(services: (Partial<Services> & Pick<Servic
   cached = services ? { ...ADAPTERS.mock, ...services } : null;
 }
 
-export type { AuthService, CartService, CatalogService, OrderService };
+export type {
+  AuthService,
+  CartService,
+  CatalogService,
+  LibraryService,
+  OrderService,
+  ReviewService,
+  WishlistService,
+};

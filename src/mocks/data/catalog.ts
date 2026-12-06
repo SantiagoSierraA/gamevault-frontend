@@ -247,6 +247,8 @@ export interface MockReviewRecord {
   rating: number;
   comment: string | null;
   createdAt: string;
+  /** Para aplicar "una reseña por juego". */
+  userId?: number;
 }
 
 export const MOCK_REVIEWS: MockReviewRecord[] = [
@@ -254,6 +256,7 @@ export const MOCK_REVIEWS: MockReviewRecord[] = [
     id: 1,
     gameSlug: "crimson-vanguard",
     authorName: "Maria Torres",
+    userId: 2,
     rating: 5,
     comment: "Excelente cooperativo, muy recomendado.",
     createdAt: "2026-10-02T14:20:00",
@@ -278,6 +281,7 @@ export const MOCK_REVIEWS: MockReviewRecord[] = [
     id: 4,
     gameSlug: "glass-kingdom",
     authorName: "Maria Torres",
+    userId: 2,
     rating: 4,
     comment: "Buena historia, algo corto.",
     createdAt: "2026-09-18T18:30:00",

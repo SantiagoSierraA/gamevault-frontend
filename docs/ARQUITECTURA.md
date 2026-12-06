@@ -17,7 +17,7 @@ no saben de dónde vienen los datos.
 |---|---|---|
 | `src/app` | Rutas, layouts, `loading.tsx`, `error.tsx`. Coordina flujos. | Hacer `fetch` directo ni importar `src/mocks`. |
 | `src/components` | Presentación reutilizable con props tipadas. | Hacer solicitudes HTTP ni importar `src/mocks`. |
-| `src/services` | Interfaces de dominio (`AuthService`, `CatalogService`, `CartService`, `OrderService`, …), adaptadores **api** y la fábrica que elige el adaptador. | Contener datos simulados. |
+| `src/services` | Interfaces de dominio (`AuthService`, `CatalogService`, `CartService`, `OrderService`, `LibraryService`, `WishlistService`, `ReviewService`, …), adaptadores **api** y la fábrica que elige el adaptador. | Contener datos simulados. |
 | `src/mocks` | Datos mínimos, escenarios controlados y adaptadores **mock** que implementan los mismos contratos. | Ser importado por páginas o componentes. |
 | `src/types` | Modelos de dominio, DTO del backend, formularios, errores. | — |
 | `src/hooks` | `useSession`, `useCart`, hooks de consulta (`useAsync`) y de interfaz. | — |
@@ -61,7 +61,7 @@ Ambos adaptadores entregan a la interfaz un único tipo `AppError`:
 |---|---|---|
 | 1 · Identidad y autenticación (+ infraestructura común) | `feature/modulo-1-auth` | Integrado en `develop` |
 | 2 · Catálogo público | `feature/modulo-2-catalogo` | Integrado en `develop` |
-| 3 · Carrito y compras | `feature/modulo-3-compras` | En desarrollo |
-| 4 · Biblioteca y personalización | — | Previsto, no autorizado |
+| 3 · Carrito y compras | `feature/modulo-3-compras` | Integrado en `develop` |
+| 4 · Biblioteca y personalización | `feature/modulo-4-biblioteca` | En desarrollo |
 | 5 · Administración | — | Previsto, no autorizado |
 | 6 · Calidad, accesibilidad e integración | — | Previsto, no autorizado |

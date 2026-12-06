@@ -4,7 +4,7 @@ import { tokenStore } from "@/lib/token-store";
 import { mockAuthService } from "@/mocks/adapters/auth.mock";
 import { mockCartService } from "@/mocks/adapters/cart.mock";
 import { mockOrderService } from "@/mocks/adapters/order.mock";
-import { resetMockDb } from "@/mocks/db";
+import { getMockDb, resetMockDb } from "@/mocks/db";
 import { setMockScenario } from "@/mocks/scenarios";
 
 /** Contrato OrderService cumplido por el adaptador mock (reglas de order_service del backend). */
@@ -23,6 +23,8 @@ const loginAsMaria = () => login("maria.torres@example.com", "Password123!");
 describe("Adaptador mock de compras", () => {
   beforeEach(() => {
     resetMockDb();
+    // Sin el carrito inicial de la cuenta.
+    getMockDb().userCarts = {};
     tokenStore.clear();
     cartTokenStore.clear();
     setMockScenario("normal");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { RatingStars } from "@/components/catalog/RatingStars";
 import { Button } from "@/components/ui/Button";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons";
@@ -15,15 +15,18 @@ interface ReviewListProps {
   slug: string;
   ratingAverage: number | null;
   ratingCount: number;
+  children?: ReactNode;
+  /** Al cambiar se vuelven a pedir las reseñas. */
+  version?: number;
 }
 
 /**
- * Reseñas públicas (solo lectura). Los comentarios se muestran como texto plano: React escapa
+ * Reseñas públicas. Los comentarios se muestran como texto plano: React escapa
  * el contenido, nunca se interpreta HTML enviado por otras personas.
  */
-export function ReviewList({ slug, ratingAverage, ratingCount }: ReviewListProps) {
+export function ReviewList({ slug, ratingAverage, ratingCount, children, version = 0 }: ReviewListProps) {
   const [page, setPage] = useState(1);
-  const reviews = useReviews(slug, page, REVIEWS_PAGE_SIZE);
+  const reviews = useReviews(slug, page, REVIEWS_PAGE_SIZE, version);
   const data = reviews.data;
 
   return (
@@ -42,6 +45,7 @@ export function ReviewList({ slug, ratingAverage, ratingCount }: ReviewListProps
           </p>
         ) : null}
       </div>
+      {children}
 
       {reviews.status === "loading" || reviews.status === "idle" ? (
         <LoadingState label="Cargando reseñas…" className="py-10" />
