@@ -20,6 +20,16 @@ export const STORE_NAV: NavItem[] = [
   { href: "/admin", label: "Administración", audience: ["admin"] },
 ];
 
+/** El área admin ya exige el rol: aquí todos los enlaces son para admin. */
+export const ADMIN_NAV: NavItem[] = [
+  { href: "/admin", label: "Panel", audience: ["admin"] },
+  { href: "/admin/juegos", label: "Juegos", audience: ["admin"] },
+  { href: "/admin/categorias", label: "Categorías", audience: ["admin"] },
+  { href: "/admin/clasificaciones", label: "Clasificaciones", audience: ["admin"] },
+  { href: "/admin/usuarios", label: "Usuarios", audience: ["admin"] },
+  { href: "/admin/estadisticas", label: "Estadísticas", audience: ["admin"] },
+];
+
 export function visibleNavItems(items: NavItem[], role: UserRole | null): NavItem[] {
   return items.filter((item) => {
     if (item.audience === "all") return true;
@@ -29,7 +39,8 @@ export function visibleNavItems(items: NavItem[], role: UserRole | null): NavIte
 }
 
 export function isActivePath(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/";
+  // Las portadas de cada área no se marcan en sus subpáginas.
+  if (href === "/" || href === "/admin") return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

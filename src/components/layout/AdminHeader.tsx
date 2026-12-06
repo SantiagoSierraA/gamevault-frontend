@@ -1,22 +1,104 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useState } from "react";
 import { SessionControls } from "@/components/auth/SessionControls";
 import { Logo } from "@/components/layout/Logo";
+import { CloseIcon, MenuIcon } from "@/components/ui/icons";
+import { cn } from "@/lib/cn";
+import { ADMIN_NAV, isActivePath } from "@/lib/navigation";
 
-/** Barra superior del área administrativa: identidad propia, mismos patrones que la tienda. */
+/** Seis secciones no caben junto a la sesión antes de 1280 px: bajo eso se usa el menú. */
 export function AdminHeader() {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header className="sticky top-0 z-40 border-b border-brand-500/30 bg-night-950/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Logo href="/admin" tag="Admin" />
-        <nav aria-label="Navegación de administración" className="ml-4 hidden sm:block">
-          <Link href="/" className="rounded-lg px-3 py-2 text-sm font-medium text-fog-300 hover:text-fog-50">
-            ← Volver a la tienda
-          </Link>
+
+        <nav aria-label="Navegación de administración" className="ml-4 hidden xl:block">
+          <ul className="flex items-center gap-1">
+            {ADMIN_NAV.map((item) => {
+              const active = isActivePath(pathname, item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                      active ? "text-fog-50" : "text-fog-300 hover:text-fog-50",
+                      active &&
+                        "after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:rounded-full after:bg-brand-400",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
-        <div className="ml-auto">
+
+        <div className="ml-auto hidden items-center gap-3 xl:flex">
+          <Link href="/" className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-fog-300 hover:text-fog-50">
+            Ir a la tienda
+          </Link>
           <SessionControls />
+        </div>
+
+        <button
+          type="button"
+          className="ml-auto grid size-11 place-items-center rounded-xl text-fog-200 hover:bg-night-700 xl:hidden"
+          aria-expanded={menuOpen}
+          aria-controls={menuId}
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <CloseIcon /> : <MenuIcon />}
+        </button>
+      </div>
+
+      <div id={menuId} hidden={!menuOpen} className="border-t border-night-600/60 bg-night-850 px-4 pb-5 pt-3 xl:hidden">
+        <nav aria-label="Navegación de administración (móvil)">
+          <ul className="flex flex-col gap-1">
+            {[...ADMIN_NAV, { href: "/", label: "Ir a la tienda" }].map((item) => {
+              const active = isActivePath(pathname, item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={closeMenu}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "block rounded-lg px-3 py-3 text-base font-medium",
+                      active ? "bg-night-700 text-fog-50" : "text-fog-300 hover:bg-night-750",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <div className="mt-4 border-t border-night-600/60 pt-4">
+          <SessionControls layout="stacked" onNavigate={closeMenu} />
         </div>
       </div>
     </header>
