@@ -2,7 +2,7 @@
 
 import { useResource } from "@/hooks/use-resource";
 import { getServices } from "@/services";
-import type { AdminUserQuery } from "@/types/admin";
+import type { AdminUserQuery, PopularityQuery } from "@/types/admin";
 
 export interface AdminDashboardData {
   games: number;
@@ -56,5 +56,11 @@ export function useAdminUsers(query: AdminUserQuery, version: number) {
   const { page, size, role, isSuspended } = query;
   return useResource(`admin:users:${page}:${size}:${role ?? ""}:${isSuspended ?? ""}:${version}`, (signal) =>
     getServices().admin.listUsers({ page, size, role, isSuspended }, signal),
+  );
+}
+
+export function useAdminPopularity({ from, to, limit }: PopularityQuery) {
+  return useResource(`admin:popularity:${from ?? ""}:${to ?? ""}:${limit}`, (signal) =>
+    getServices().admin.getPopularity({ from, to, limit }, signal),
   );
 }
