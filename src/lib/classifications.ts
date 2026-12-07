@@ -39,3 +39,7 @@ export function getClassification(slug: string): Classification | null {
   const code = BY_SLUG[slug];
   return CLASSIFICATIONS.find((item) => item.code === code) ?? null;
 }
+
+export function slugsWithClassification(code: Classification["code"]): string[] {
+  return Object.keys(BY_SLUG).filter((slug) => BY_SLUG[slug] === code);
+}
