@@ -39,7 +39,7 @@ export function CategoriesView() {
     } catch (error) {
       setFeedback({ tone: "error", text: getUserMessage(error) });
     } finally {
-      setBusyId(null);
+      setBusyId((current) => (current === category.id ? null : current));
       setToDelete(null);
     }
   };

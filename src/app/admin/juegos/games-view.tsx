@@ -31,7 +31,7 @@ export function AdminGamesView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const q = searchParams.get("q") ?? "";
-  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+  const page = Math.max(1, Number.parseInt(searchParams.get("page") ?? "", 10) || 1);
   const [version, setVersion] = useState(0);
   const games = useAdminGames(q, page, PAGE_SIZE, version);
   const [toDelete, setToDelete] = useState<AdminGameListItem | null>(null);
@@ -52,7 +52,8 @@ export function AdminGamesView() {
     } catch (error) {
       setFeedback({ tone: "error", text: getUserMessage(error) });
     } finally {
-      setBusyId(null);
+      // Otra fila pudo empezar su propia acción mientras tanto.
+      setBusyId((current) => (current === game.id ? null : current));
       setToDelete(null);
     }
   };

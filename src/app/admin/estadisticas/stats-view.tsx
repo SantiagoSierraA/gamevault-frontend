@@ -12,6 +12,13 @@ import { formatDate, pluralize } from "@/lib/format";
 import type { PopularityEntry } from "@/types/admin";
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+// El patrón deja pasar 2026-02-30: la fecha debe volver igual tras interpretarla.
+function isRealDate(value: string): boolean {
+  const date = new Date(`${value}T00:00:00Z`);
+  return DATE_PATTERN.test(value) && !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
 const DEFAULT_LIMIT = 10;
 
 interface Filters {
@@ -31,8 +38,8 @@ function statsHref({ desde, hasta, top }: Filters): string {
 
 function validateFilters({ desde, hasta, top }: Filters): Partial<Filters> {
   const errors: Partial<Filters> = {};
-  if (desde && !DATE_PATTERN.test(desde)) errors.desde = "Ingresa una fecha válida.";
-  if (hasta && !DATE_PATTERN.test(hasta)) errors.hasta = "Ingresa una fecha válida.";
+  if (desde && !isRealDate(desde)) errors.desde = "Ingresa una fecha válida.";
+  if (hasta && !isRealDate(hasta)) errors.hasta = "Ingresa una fecha válida.";
   if (!errors.desde && !errors.hasta && desde && hasta && desde > hasta) {
     errors.hasta = "Debe ser igual o posterior a la fecha de inicio.";
   }

@@ -43,7 +43,7 @@ export function UsersView() {
   const state: StateFilter = stateParam && stateParam in STATES ? (stateParam as StateFilter) : "todas";
   const roleParam = searchParams.get("rol");
   const role: RoleFilter = roleParam && roleParam in ROLES ? (roleParam as RoleFilter) : "todos";
-  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+  const page = Math.max(1, Number.parseInt(searchParams.get("page") ?? "", 10) || 1);
   const [version, setVersion] = useState(0);
   const users = useAdminUsers(
     { page, size: PAGE_SIZE, role: ROLES[role], isSuspended: STATES[state] },
@@ -75,7 +75,7 @@ export function UsersView() {
     } catch (error) {
       setFeedback({ tone: "error", text: getUserMessage(error) });
     } finally {
-      setBusyId(null);
+      setBusyId((current) => (current === toSuspend.id ? null : current));
       setToSuspend(null);
     }
   };
@@ -90,7 +90,7 @@ export function UsersView() {
     } catch (error) {
       setFeedback({ tone: "error", text: getUserMessage(error) });
     } finally {
-      setBusyId(null);
+      setBusyId((current) => (current === user.id ? null : current));
     }
   };
 
