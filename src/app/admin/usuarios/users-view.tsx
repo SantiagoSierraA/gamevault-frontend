@@ -70,7 +70,7 @@ export function UsersView() {
     setBusyId(toSuspend.id);
     try {
       await getServices().admin.suspendUser(toSuspend.id, reason.trim());
-      setFeedback({ tone: "success", text: `${toSuspend.fullName} quedó suspendida. Ya no puede iniciar sesión.` });
+      setFeedback({ tone: "success", text: `La cuenta de ${toSuspend.fullName} quedó suspendida. Ya no puede iniciar sesión.` });
       setVersion((current) => current + 1);
     } catch (error) {
       setFeedback({ tone: "error", text: getUserMessage(error) });
@@ -85,7 +85,7 @@ export function UsersView() {
     setFeedback(null);
     try {
       await getServices().admin.reactivateUser(user.id);
-      setFeedback({ tone: "success", text: `${user.fullName} se reactivó.` });
+      setFeedback({ tone: "success", text: `La cuenta de ${user.fullName} se reactivó.` });
       setVersion((current) => current + 1);
     } catch (error) {
       setFeedback({ tone: "error", text: getUserMessage(error) });
