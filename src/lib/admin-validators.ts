@@ -78,3 +78,8 @@ export function validateCategoryForm(values: CategoryFormValues): FieldErrors<Ca
   errors.description = tooLong(values.description, 500);
   return errors;
 }
+
+export function validateSuspendReason(reason: string): string | undefined {
+  if (!reason.trim()) return "Indica el motivo de la suspensión.";
+  return tooLong(reason, 500);
+}

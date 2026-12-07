@@ -2,6 +2,7 @@
 
 import { useResource } from "@/hooks/use-resource";
 import { getServices } from "@/services";
+import type { AdminUserQuery } from "@/types/admin";
 
 export interface AdminDashboardData {
   games: number;
@@ -49,4 +50,11 @@ export function useAdminGame(id: number | null, version: number) {
 
 export function useAdminCategories(version = 0) {
   return useResource(`admin:categories:${version}`, (signal) => getServices().admin.listCategories(signal));
+}
+
+export function useAdminUsers(query: AdminUserQuery, version: number) {
+  const { page, size, role, isSuspended } = query;
+  return useResource(`admin:users:${page}:${size}:${role ?? ""}:${isSuspended ?? ""}:${version}`, (signal) =>
+    getServices().admin.listUsers({ page, size, role, isSuspended }, signal),
+  );
 }
