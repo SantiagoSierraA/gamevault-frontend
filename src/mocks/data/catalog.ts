@@ -1,4 +1,4 @@
-import type { Category } from "@/types/catalog";
+import type { Category, GameImage } from "@/types/catalog";
 
 /**
  * Catálogo de demostración del modo mock. Títulos, categorías y precios replican el seed del
@@ -6,7 +6,7 @@ import type { Category } from "@/types/catalog";
  * ilustraciones SVG propias servidas desde /public/mock.
  */
 
-export const MOCK_CATEGORIES: Category[] = [
+export const MOCK_CATEGORIES: MockCategoryRecord[] = [
   { id: 1, name: "Accion", slug: "accion", description: "Combate, reflejos y adrenalina." },
   { id: 2, name: "Aventura", slug: "aventura", description: "Exploracion y narrativa." },
   { id: 3, name: "RPG", slug: "rpg", description: "Progresion de personaje y decisiones." },
@@ -36,7 +36,14 @@ export interface MockGameRecord {
   salesCount: number;
   /** Cantidad de capturas además de la portada. */
   screenshots: number;
+  deletedAt?: string | null;
+  /** Se fija al administrar sus imágenes; mientras, se usan las ilustraciones de /public/mock. */
+  images?: GameImage[];
+  createdAt?: string;
+  updatedAt?: string;
 }
+
+export type MockCategoryRecord = Category & { deletedAt?: string | null };
 
 export const MOCK_GAMES: MockGameRecord[] = [
   {

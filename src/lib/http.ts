@@ -18,6 +18,8 @@ export interface HttpRequestOptions {
   query?: QueryParams;
   /** Se serializa como JSON. */
   body?: unknown;
+  /** Cuerpo multipart; el navegador pone el Content-Type con su boundary. */
+  formData?: FormData;
   headers?: Record<string, string>;
   /**
    * "required": adjunta el token y trata un 401 como sesión expirada.
@@ -96,7 +98,7 @@ export async function httpRequest<T>(
   options: HttpRequestOptions = {},
 ): Promise<HttpResponse<T>> {
   const config = getConfig();
-  const { method = "GET", query, body, auth = "none", signal, timeoutMs } = options;
+  const { method = "GET", query, body, formData, auth = "none", signal, timeoutMs } = options;
 
   const headers: Record<string, string> = { Accept: "application/json", ...options.headers };
   if (body !== undefined) headers["Content-Type"] = "application/json";
@@ -122,7 +124,7 @@ export async function httpRequest<T>(
     response = await doFetch(buildUrl(config.apiBaseUrl, path, query), {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: formData ?? (body === undefined ? undefined : JSON.stringify(body)),
       signal: controller.signal,
     });
   } catch (error) {

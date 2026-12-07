@@ -1,10 +1,11 @@
 import { AppError } from "@/lib/errors";
 import type { MockGameRecord } from "@/mocks/data/catalog";
 import { getMockDb } from "@/mocks/db";
+import { gameImages, isForSale } from "@/mocks/games";
 import { activeDiscount, effectivePrice } from "@/mocks/pricing";
 import { isEmptyScenario, simulateRequest } from "@/mocks/runtime";
 import type { CatalogService } from "@/services/catalog/catalog.service";
-import type { CatalogFilters, GameDetail, GameImage, GameSummary, Page } from "@/types/catalog";
+import type { CatalogFilters, Category, GameDetail, GameSummary, Page } from "@/types/catalog";
 
 /**
  * Adaptador mock del catálogo. Imita las reglas del backend (catalog_service / game_repository):
@@ -32,17 +33,6 @@ function ratingStats(slug: string): { average: number | null; count: number } {
   return { average: ratings.reduce((sum, value) => sum + value, 0) / ratings.length, count: ratings.length };
 }
 
-function images(game: MockGameRecord): GameImage[] {
-  const cover: GameImage = { id: game.id * 100, url: `/mock/covers/${game.slug}.svg`, isCover: true, sortOrder: 0 };
-  const shots = Array.from({ length: game.screenshots }, (_, index) => ({
-    id: game.id * 100 + index + 1,
-    url: `/mock/shots/${game.slug}-${index + 1}.svg`,
-    isCover: false,
-    sortOrder: index + 1,
-  }));
-  return [cover, ...shots];
-}
-
 function toSummary(game: MockGameRecord): GameSummary {
   const discount = activeDiscount(game.slug);
   return {
@@ -50,12 +40,12 @@ function toSummary(game: MockGameRecord): GameSummary {
     title: game.title,
     slug: game.slug,
     platform: game.platform,
-    releaseDate: game.releaseDate,
+    releaseDate: game.releaseDate || null,
     basePrice: game.basePrice,
     finalPrice: effectivePrice(game.basePrice, discount),
     discountPercent: discount,
     hasActiveOffer: discount > 0,
-    coverImageUrl: images(game)[0].url,
+    coverImageUrl: gameImages(game)[0]?.url ?? null,
   };
 }
 
@@ -98,8 +88,12 @@ const COMPARATORS: Record<CatalogFilters["sort"], (a: Row, b: Row) => number> = 
   popularity_desc: (a, b) => b.game.salesCount - a.game.salesCount,
 };
 
+function toPublicCategory({ id, name, slug, description }: Category): Category {
+  return { id, name, slug, description };
+}
+
 function findActiveGame(slug: string): MockGameRecord {
-  const game = getMockDb().games.find((item) => item.slug === slug && item.isActive);
+  const game = getMockDb().games.find((item) => item.slug === slug && isForSale(item));
   if (!game) throw notFound();
   return game;
 }
@@ -118,7 +112,7 @@ export const mockCatalogService: CatalogService = {
     const q = filters.q.trim().toLowerCase();
     const platform = filters.platform.trim().toLowerCase();
     const rows: Row[] = getMockDb()
-      .games.filter((game) => game.isActive)
+      .games.filter(isForSale)
       .map((game) => ({ game, summary: toSummary(game), rating: ratingStats(game.slug).average }))
       .filter(({ game, summary, rating }) => {
         if (q && !game.title.toLowerCase().includes(q) && !game.description.toLowerCase().includes(q)) return false;
@@ -151,11 +145,13 @@ export const mockCatalogService: CatalogService = {
     void _cover;
     const detail: GameDetail = {
       ...summary,
-      description: game.description,
-      developer: game.developer,
-      publisher: game.publisher,
-      images: images(game),
-      categories: db.categories.filter((category) => game.categories.includes(category.slug)),
+      description: game.description || null,
+      developer: game.developer || null,
+      publisher: game.publisher || null,
+      images: gameImages(game),
+      categories: db.categories
+        .filter((category) => !category.deletedAt && game.categories.includes(category.slug))
+        .map(toPublicCategory),
       ratingAverage: stats.average,
       ratingCount: stats.count,
     };
@@ -184,6 +180,8 @@ export const mockCatalogService: CatalogService = {
 
   async listCategories() {
     await simulateRequest();
-    return getMockDb().categories.map((category) => ({ ...category }));
+    return getMockDb()
+      .categories.filter((category) => !category.deletedAt)
+      .map(toPublicCategory);
   },
 };

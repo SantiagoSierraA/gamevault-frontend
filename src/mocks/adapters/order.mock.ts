@@ -1,6 +1,7 @@
 import { AppError } from "@/lib/errors";
 import type { MockOrderRecord } from "@/mocks/data/orders";
 import { getMockDb, saveMockDb } from "@/mocks/db";
+import { isForSale } from "@/mocks/games";
 import { activeDiscount, effectivePrice, subtractAmounts, sumAmounts } from "@/mocks/pricing";
 import { isEmptyScenario, simulateRequest } from "@/mocks/runtime";
 import { requireMockUser } from "@/mocks/session";
@@ -65,7 +66,7 @@ export const mockOrderService: OrderService = {
     const items: OrderItem[] = [];
     for (const gameId of cart) {
       const game = db.games.find((candidate) => candidate.id === gameId);
-      if (!game || !game.isActive) {
+      if (!game || !isForSale(game)) {
         throw AppError.http(409, `El juego '${game?.title ?? gameId}' ya no esta disponible para compra.`, {
           code: "conflict",
         });

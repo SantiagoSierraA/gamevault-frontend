@@ -42,3 +42,12 @@ export function requireMockUser(): MockUserRecord {
 export function optionalMockUser(): MockUserRecord | null {
   return tokenStore.get() ? requireMockUser() : null;
 }
+
+/** Como require_admin: 403 si la cuenta no es admin. */
+export function requireMockAdmin(): MockUserRecord {
+  const user = requireMockUser();
+  if (user.role !== "admin") {
+    throw AppError.http(403, "Se requiere rol de administrador.", { code: "forbidden" });
+  }
+  return user;
+}

@@ -2,6 +2,7 @@ import { cartTokenStore } from "@/lib/cart-token";
 import { AppError } from "@/lib/errors";
 import { tokenStore } from "@/lib/token-store";
 import { getMockDb, saveMockDb } from "@/mocks/db";
+import { isForSale } from "@/mocks/games";
 import { activeDiscount, effectivePrice, subtractAmounts, sumAmounts } from "@/mocks/pricing";
 import { isEmptyScenario, simulateRequest } from "@/mocks/runtime";
 import { optionalMockUser, requireMockUser } from "@/mocks/session";
@@ -64,7 +65,7 @@ export const mockCartService: CartService = {
     await simulateRequest(authenticated());
     const db = getMockDb();
     const game = db.games.find((candidate) => candidate.id === gameId);
-    if (!game || !game.isActive) throw AppError.http(404, "Juego no encontrado.", { code: "not_found" });
+    if (!game || !isForSale(game)) throw AppError.http(404, "Juego no encontrado.", { code: "not_found" });
 
     const user = optionalMockUser();
     let items: number[];

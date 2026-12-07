@@ -13,6 +13,8 @@ export interface MockUserRecord {
   role: UserRole;
   isVerified: boolean;
   isSuspended: boolean;
+  suspendedAt?: string | null;
+  suspensionReason?: string | null;
   createdAt: string;
 }
 
@@ -48,6 +50,8 @@ export const MOCK_USERS: MockUserRecord[] = [
     role: "user",
     isVerified: true,
     isSuspended: true,
+    suspendedAt: "2026-11-05T10:00:00",
+    suspensionReason: "Incumplimiento de las normas de la comunidad.",
     createdAt: "2026-09-02T09:10:00",
   },
   {
