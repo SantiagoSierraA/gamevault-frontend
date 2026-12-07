@@ -12,6 +12,7 @@ import type {
   AdminGameListItem,
   AdminGameUpdate,
   AdminUser,
+  CategoryInput,
   PopularityEntry,
 } from "@/types/admin";
 import type { Page } from "@/types/catalog";
@@ -105,6 +106,13 @@ function toAdminUser(user: MockUserRecord): AdminUser {
   };
 }
 
+// Largos de los esquemas de FastAPI: el mock rechaza lo mismo con 422.
+function checkText(value: string | null | undefined, field: string, max: number, required = false): void {
+  if (value === undefined || value === null) return;
+  if (required && !value.trim()) throw invalid("Este campo es obligatorio.", field);
+  if (value.length > max) throw invalid(`Debe tener como maximo ${max} caracteres.`, field);
+}
+
 function categorySlugs(ids: number[]): string[] {
   const categories = getMockDb().categories;
   const missing = ids.filter((id) => !categories.some((category) => category.id === id));
@@ -113,6 +121,12 @@ function categorySlugs(ids: number[]): string[] {
 }
 
 function applyGameChanges(game: MockGameRecord, changes: AdminGameUpdate): void {
+  checkText(changes.title, "title", 255, true);
+  checkText(changes.slug, "slug", 280, true);
+  checkText(changes.platform, "platform", 100, true);
+  checkText(changes.developer, "developer", 255);
+  checkText(changes.publisher, "publisher", 255);
+  checkText(changes.description, "description", 4000);
   if (changes.slug !== undefined) {
     if (!SLUG_PATTERN.test(changes.slug)) throw invalid("El slug no tiene un formato valido.", "slug");
     const taken = getMockDb().games.some((other) => other.slug === changes.slug && other.id !== game.id);
@@ -140,7 +154,10 @@ function findCategory(id: number): MockCategoryRecord {
   return category;
 }
 
-function checkCategoryUnique(id: number | null, name?: string, slug?: string): void {
+function checkCategory(id: number | null, { name, slug, description }: Partial<CategoryInput>): void {
+  checkText(name, "name", 100, true);
+  checkText(slug, "slug", 120, true);
+  checkText(description, "description", 500);
   const others = getMockDb().categories.filter((category) => category.id !== id);
   if (slug !== undefined) {
     if (!SLUG_PATTERN.test(slug)) throw invalid("El slug no tiene un formato valido.", "slug");
@@ -267,6 +284,8 @@ export const mockAdminService: AdminService = {
     const game = findGame(gameId);
     const images = gameImages(game);
     if (!images.some((image) => image.id === imageId)) throw notFound("Imagen no encontrada.");
+    const removed = images.find((image) => image.id === imageId);
+    if (removed?.url.startsWith("blob:")) URL.revokeObjectURL(removed.url);
     game.images = images.filter((image) => image.id !== imageId);
     saveMockDb();
   },
@@ -280,7 +299,7 @@ export const mockAdminService: AdminService = {
 
   async createCategory(input) {
     await asAdmin();
-    checkCategoryUnique(null, input.name, input.slug);
+    checkCategory(null, input);
     const db = getMockDb();
     const category: MockCategoryRecord = {
       id: Math.max(0, ...db.categories.map((item) => item.id)) + 1,
@@ -295,7 +314,7 @@ export const mockAdminService: AdminService = {
   async updateCategory(id, changes) {
     await asAdmin();
     const category = findCategory(id);
-    checkCategoryUnique(id, changes.name, changes.slug);
+    checkCategory(id, changes);
     const previousSlug = category.slug;
     Object.assign(category, changes);
     // Los juegos guardan sus categorías por slug.
@@ -339,7 +358,7 @@ export const mockAdminService: AdminService = {
       throw AppError.http(409, "No puedes suspender tu propia cuenta.", { code: "conflict" });
     }
     const user = findUser(id);
-    if (!reason.trim()) throw invalid("Indica el motivo de la suspension.", "reason");
+    checkText(reason, "reason", 500, true);
     user.isSuspended = true;
     user.suspendedAt = now();
     user.suspensionReason = reason;

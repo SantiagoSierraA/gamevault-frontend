@@ -54,6 +54,9 @@ describe("Adaptador mock de administración", () => {
     await expect(mockAdminService.createGame({ ...NEW_GAME, slug: "otro", basePrice: "0" })).rejects.toMatchObject({
       status: 422,
     });
+    await expect(mockAdminService.createGame({ ...NEW_GAME, slug: "otro", title: " " })).rejects.toMatchObject({
+      status: 422,
+    });
   });
 
   it("el borrado lógico saca el juego de la tienda y restaurarlo lo devuelve", async () => {
@@ -74,6 +77,9 @@ describe("Adaptador mock de administración", () => {
     await expect(
       mockAdminService.createCategory({ name: "rpg", slug: "rpg-2", description: null }),
     ).rejects.toMatchObject({ status: 422 });
+    await expect(
+      mockAdminService.createCategory({ name: "Larga", slug: "larga", description: "x".repeat(501) }),
+    ).rejects.toMatchObject({ status: 422 });
 
     const created = await mockAdminService.createCategory({ name: "Roguelike", slug: "roguelike", description: null });
     await mockAdminService.deleteCategory(created.id);
@@ -93,6 +99,7 @@ describe("Adaptador mock de administración", () => {
     expect(onlySuspended.items.map((user) => user.id)).toContain(maria.id);
 
     await expect(mockAdminService.suspendUser(admin.id, "prueba")).rejects.toMatchObject({ status: 409 });
+    await expect(mockAdminService.suspendUser(maria.id, "x".repeat(501))).rejects.toMatchObject({ status: 422 });
     expect((await mockAdminService.reactivateUser(maria.id)).isSuspended).toBe(false);
   });
 
