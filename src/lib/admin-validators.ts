@@ -20,6 +20,12 @@ export interface GameFormValues {
   isActive: "true" | "false";
 }
 
+export interface CategoryFormValues {
+  name: string;
+  slug: string;
+  description: string;
+}
+
 /** Igual que slugify del backend, sin tildes. */
 export function slugify(text: string): string {
   return text
@@ -61,5 +67,14 @@ export function validateGameForm(values: GameFormValues): FieldErrors<GameFormVa
   errors.developer = tooLong(values.developer, 255);
   errors.publisher = tooLong(values.publisher, 255);
   errors.description = tooLong(values.description, 4000);
+  return errors;
+}
+
+export function validateCategoryForm(values: CategoryFormValues): FieldErrors<CategoryFormValues> {
+  const errors: FieldErrors<CategoryFormValues> = {};
+  if (!values.name.trim()) errors.name = "Ingresa el nombre.";
+  else errors.name = tooLong(values.name, 100);
+  errors.slug = validateSlug(values.slug, 120);
+  errors.description = tooLong(values.description, 500);
   return errors;
 }
