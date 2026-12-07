@@ -54,6 +54,8 @@ Ambos adaptadores entregan a la interfaz un único tipo `AppError`:
 - **Clasificaciones:** el backend no expone clasificaciones; se modelan como constantes compartidas
   en `src/lib` y se usan igual en ambos modos, sin inventar endpoints.
 - **Fechas:** el backend devuelve UTC sin `Z`; se interpretan como UTC al formatear.
+- **Imágenes:** se envían como `multipart/form-data` con el mismo cliente HTTP; el navegador fija
+  el `Content-Type` con su separador.
 
 ## Módulos
 
@@ -62,6 +64,6 @@ Ambos adaptadores entregan a la interfaz un único tipo `AppError`:
 | 1 · Identidad y autenticación (+ infraestructura común) | `feature/modulo-1-auth` | Integrado en `develop` |
 | 2 · Catálogo público | `feature/modulo-2-catalogo` | Integrado en `develop` |
 | 3 · Carrito y compras | `feature/modulo-3-compras` | Integrado en `develop` |
-| 4 · Biblioteca y personalización | `feature/modulo-4-biblioteca` | En desarrollo |
-| 5 · Administración | — | Previsto, no autorizado |
+| 4 · Biblioteca y personalización | `feature/modulo-4-biblioteca` | Integrado en `develop` |
+| 5 · Administración | `feature/modulo-5-admin` | En desarrollo |
 | 6 · Calidad, accesibilidad e integración | — | Previsto, no autorizado |

@@ -188,3 +188,52 @@ La lectura pública de reseñas sigue en `CatalogService.listReviews`.
   y cualquier juego que no compró responde `403`.
 - Escenarios: "Listas vacías" vacía biblioteca y deseados; "Falla de red", "Error 500" y
   "Sesión expirada" muestran los errores recuperables y el `401`.
+
+## Módulo 5 · Administración (`AdminService`)
+
+Todas las operaciones exigen sesión de administrador: `401` sin sesión y `403` con otro rol.
+Los borrados de juegos y categorías son lógicos (`deleted_at`) y se pueden restaurar.
+
+| Operación | Endpoint | Datos | Respuesta | Errores que representa la interfaz |
+|---|---|---|---|---|
+| `listGames` | `GET /admin/games?q&page&size` | `size ≤ 100` | `200 Page<AdminGameListItem>` con inactivos y eliminados, el más nuevo primero | `401` · `403` · red / `5xx` con reintento |
+| `getGame` | `GET /admin/games/{id}` | — | `200 AdminGameRead` con categorías e imágenes | `404` |
+| `createGame` | `POST /admin/games` | `GameCreate {title, slug, platform, base_price > 0, …, category_ids}` | `201 AdminGameRead` | `422` por campo · `422` slug repetido o categorías inválidas |
+| `updateGame` | `PATCH /admin/games/{id}` | parcial, admite `is_active` | `200 AdminGameRead` | `404` · `422` |
+| `deleteGame` / `restoreGame` | `DELETE /admin/games/{id}` · `POST …/restore` | — | `204` · `200` | `404` |
+| `uploadGameImage` | `POST /admin/games/{id}/images` | multipart `file`, `is_cover` | `201 GameImageRead` | `422` si no es imagen · `404` |
+| `deleteGameImage` | `DELETE /admin/games/{id}/images/{image_id}` | — | `204` | `404` |
+| `listCategories` | `GET /admin/categories` | — | `200 AdminCategoryRead[]` incluidas las eliminadas, por nombre | `401` · `403` |
+| `createCategory` / `updateCategory` | `POST /admin/categories` · `PATCH …/{id}` | `{name ≤ 100, slug ≤ 120, description ≤ 500}` | `201` · `200` | `422` nombre o slug repetido · `404` |
+| `deleteCategory` / `restoreCategory` | `DELETE /admin/categories/{id}` · `POST …/restore` | — | `204` · `200` | `404` |
+| `listUsers` | `GET /admin/users?role&is_suspended&page&size` | — | `200 Page<AdminUserRead>`, la cuenta más nueva primero | `401` · `403` |
+| `suspendUser` / `reactivateUser` | `PATCH /admin/users/{id}/suspend` · `…/reactivate` | `{reason: 1-500}` al suspender | `200 AdminUserRead` | `409` suspender la propia cuenta · `404` · `422` |
+| `getPopularity` | `GET /admin/stats/popularity?from&to&limit` | `limit 1-100` (10) | `200 {date_from, date_to, top_wishlisted, top_purchased}` | `422` |
+
+### Decisiones de la interfaz
+
+- **Área propia:** `/admin` tiene su layout y navegación (panel, juegos, categorías,
+  clasificaciones, usuarios y estadísticas). `RoleGate` es solo protección visual: el backend
+  responde `403` a cualquier otro rol y la interfaz muestra ese mensaje.
+- **Panel:** los indicadores salen de los `total` y rankings del servidor; no se recalculan en el cliente.
+- **Juegos:** listado paginado con búsqueda en la URL. Eliminar pide confirmación y restaurar es directo.
+  - El formulario aplica las reglas de `GameCreate` antes de enviar y sugiere el slug a partir del título.
+  - Los `422` del servidor se asignan a su campo; el slug repetido llega sin campo y se muestra en el slug.
+- **Imágenes:** se suben después de crear el juego. Se valida tipo y tamaño (≤ 5 MB) y se previsualiza
+  antes de enviar. Con `fetch` no hay avance de subida, así que el progreso es indeterminado.
+- **Categorías:** crear, editar, eliminar y restaurar en la misma página. Nombres y slugs repetidos se
+  marcan en su campo.
+- **Clasificaciones:** solo consulta. El backend no las modela; se muestran las constantes de `src/lib`.
+- **Usuarios:** filtros de estado y rol en la URL. Suspender pide motivo y confirmación; el resultado
+  y el `409` de la propia cuenta vienen del servidor.
+- **Estadísticas:** período y cantidad en la URL. El día de término se envía hasta `23:59:59` y se
+  muestra el período que devuelve el servidor.
+- **Ofertas:** fuera del alcance de este módulo.
+
+### Modo mock
+
+- Usa la cuenta `admin@gamevault.ucn.cl` / `ChangeMe123!`; con María cualquier operación responde `403`.
+- Aplica las mismas reglas del backend: slugs con formato y únicos, precio > 0, categorías existentes,
+  borrado lógico, `409` al suspenderse a sí mismo y popularidad por pedidos pagados y deseados.
+- Las imágenes subidas usan una URL local del navegador: solo se ven en la misma pestaña.
+- La cuenta `suspendido@example.com` parte suspendida.
