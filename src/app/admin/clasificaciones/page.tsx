@@ -7,6 +7,9 @@ import { pluralize } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Clasificaciones · Administración" };
 
+// Espera la sesión del navegador (RoleGate): no puede ser una navegación instantánea.
+export const instant = false;
+
 export default function AdminClassificationsPage() {
   return (
     <div className="flex flex-col gap-6">
