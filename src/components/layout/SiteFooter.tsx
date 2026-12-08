@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FooterAccountLinks } from "@/components/layout/FooterAccountLinks";
 import { Logo } from "@/components/layout/Logo";
 
 export function SiteFooter() {
@@ -24,16 +25,7 @@ export function SiteFooter() {
                 Catálogo
               </Link>
             </li>
-            <li>
-              <Link href="/login" className="text-fog-300 hover:text-fog-50">
-                Iniciar sesión
-              </Link>
-            </li>
-            <li>
-              <Link href="/registro" className="text-fog-300 hover:text-fog-50">
-                Crear cuenta
-              </Link>
-            </li>
+            <FooterAccountLinks />
           </ul>
         </nav>
       </div>
