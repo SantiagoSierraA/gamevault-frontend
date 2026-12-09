@@ -15,7 +15,7 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
 
 export const inputClasses =
   "w-full rounded-xl border bg-night-850 px-4 py-3 text-base text-fog-50 placeholder:text-fog-500 " +
-  "transition focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 " +
+  "transition focus-visible:outline-2 focus-visible:outline-offset-2 " +
   "focus-visible:outline-ice-300 disabled:opacity-60";
 
 export function TextField({
