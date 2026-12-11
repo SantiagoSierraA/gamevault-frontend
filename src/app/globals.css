@@ -79,6 +79,8 @@
   html {
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    /* El encabezado es fijo: sin esto, el campo enfocado o el ancla quedan tapados por él. */
+    scroll-padding-top: 6rem;
   }
 
   body {
