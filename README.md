@@ -212,11 +212,20 @@ Responsive, sin desplazamiento horizontal:
 
 ### Casos para la demostración (modo mock)
 
-1. Sin sesión: buscar y filtrar en `/catalogo`, abrir un juego y agregarlo al carrito.
+1. Sin sesión: buscar, combinar dos filtros en `/catalogo`, abrir un juego y agregarlo al carrito.
 2. Iniciar sesión como María: el carrito de invitado se fusiona; comprar y ver el pedido en `/compras`.
-3. Biblioteca, deseados y reseña de un juego comprado; el selector *Escenario* muestra vacío, error y sesión expirada.
-4. Como administrador: crear un juego, subirle una imagen, eliminar y restaurar; suspender una cuenta con motivo.
-5. Con María, abrir `/admin`: la interfaz responde 403.
+3. Biblioteca, deseados y reseña de un juego comprado; en un juego no comprado se explica por qué no se puede reseñar.
+4. Como administrador: crear o editar un juego, previsualizar una imagen y consultar usuarios y estadísticas.
+5. Errores: contraseña incorrecta, cuenta suspendida (403) y, con el selector *Escenario*, sesión expirada, falla de red y error 500 con reintento.
+6. Con María, abrir `/admin`: la interfaz responde 403.
+7. En modo api, repetir una compra o una edición y volver a consultarla para mostrar que el backend la persistió.
+
+## Video demostrativo
+
+Recorrido grabado de máximo 5 minutos con los casos anteriores, exitosos y fallidos, indicando en
+pantalla el modo activo (barra superior: *Modo simulado* o *Modo API*).
+
+- Enlace: _pendiente, se agrega al grabarlo_.
 
 ## Resolución de problemas frecuentes
 
