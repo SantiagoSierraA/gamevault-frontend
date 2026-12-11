@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { RoleGate } from "@/components/auth/RoleGate";
+import { AdminHeader } from "@/components/layout/AdminHeader";
 import { SessionProvider } from "@/hooks/use-session";
 import { AppError } from "@/lib/errors";
 import { STORE_NAV, visibleNavItems } from "@/lib/navigation";
@@ -35,9 +36,10 @@ function stubAuth(me: AuthService["me"]) {
   setServicesForTesting({ dataSource: "mock", auth });
 }
 
-function renderAdminGate() {
+function renderAdminGate({ withHeader = false } = {}) {
   return render(
     <SessionProvider>
+      {withHeader && <AdminHeader />}
       <RoleGate roles={["admin"]}>
         <p>Panel secreto</p>
       </RoleGate>
@@ -64,19 +66,21 @@ describe("Navegación por rol", () => {
     expect(screen.queryByText("Panel secreto")).not.toBeInTheDocument();
   });
 
-  it("con rol usuario responde 403 y no muestra el contenido administrativo", async () => {
+  it("con rol usuario responde 403 y no muestra el contenido ni la navegación administrativa", async () => {
     tokenStore.set("token-usuario");
     stubAuth(vi.fn().mockResolvedValue(baseUser));
-    renderAdminGate();
+    renderAdminGate({ withHeader: true });
     expect(await screen.findByRole("heading", { name: /No tienes permiso/ })).toBeInTheDocument();
     expect(screen.queryByText("Panel secreto")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Usuarios" })).not.toBeInTheDocument();
   });
 
   it("con rol admin muestra el contenido", async () => {
     tokenStore.set("token-admin");
     stubAuth(vi.fn().mockResolvedValue({ ...baseUser, role: "admin" }));
-    renderAdminGate();
+    renderAdminGate({ withHeader: true });
     expect(await screen.findByText("Panel secreto")).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Usuarios" }).length).toBeGreaterThan(0);
   });
 
   it("si el token guardado venció (401) cierra la sesión y descarta el token", async () => {
