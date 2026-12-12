@@ -5,6 +5,9 @@ import { OrdersView } from "./orders-view";
 
 export const metadata: Metadata = { title: "Mis compras" };
 
+// Espera la sesión del navegador (RoleGate): no puede ser una navegación instantánea.
+export const instant = false;
+
 export default function OrdersPage() {
   return (
     <Suspense fallback={<LoadingState label="Cargando tus compras…" />}>

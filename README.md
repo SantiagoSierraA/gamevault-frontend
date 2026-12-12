@@ -175,9 +175,57 @@ Para comprobarlo: `git commit -m "cambios"` debe ser rechazado; `git commit -m "
 
 ## Pruebas y verificación manual
 
-`npm run test` ejecuta las pruebas de `src/tests`. La evidencia de pruebas automatizadas y la
-verificación manual (incluida la navegación por teclado) se documentarán en esta sección a medida
-que se completen los módulos.
+```bash
+npm run test        # 23 archivos, 111 pruebas (Vitest + Testing Library, modo mock)
+npm run lint && npm run typecheck && npm run build
+```
+
+### Pruebas exigidas por el enunciado
+
+| Exigencia | Archivo | Qué comprueba |
+|---|---|---|
+| Contrato del cliente HTTP | `src/tests/auth/auth-api-adapter.test.ts` | Ruta, método, Bearer y mapeo de `POST /auth/login` y `/auth/me`; 401, 422 por campo, 429, red y 500 |
+| Filtros del catálogo | `src/tests/catalog/catalog-filters.test.ts` | Filtros combinados en la URL, valores manipulados, parámetros exactos de `GET /games` y rango de precios |
+| Estado del carrito | `src/tests/cart/cart-state.test.tsx` | Agregar sin sesión, contador, recarga con el token guardado y rechazo del servidor |
+| Protección por rol | `src/tests/auth/role-navigation.test.tsx` | 401 sin sesión con ruta de retorno, 403 con rol usuario, acceso admin y sesión vencida |
+| Validación de formularios | `src/tests/auth/register-validation.test.tsx` | Reglas de contraseña y correo, foco en el primer error y datos conservados si el servidor rechaza |
+| Estados vacío y error | `src/tests/orders/orders-pages.test.tsx` | Historial vacío, error recuperable y pedido ajeno como 404 |
+
+El resto de la suite cubre los adaptadores api y mock de cada módulo (catálogo, carrito, compras,
+biblioteca, deseados, reseñas y administración), el flujo de compra y las pantallas de biblioteca y
+administración (suspensión confirmada, formulario de juegos y 403 del servidor).
+
+### Verificación manual
+
+Teclado (sin mouse), en todas las rutas:
+
+- [ ] `Tab` muestra primero "Saltar al contenido principal" y lleva a `<main>`.
+- [ ] Cada enlace, botón, campo y tarjeta muestra el contorno de foco.
+- [ ] Los menús móviles abren con `Enter` y cierran con `Escape`.
+- [ ] Los diálogos de confirmación atrapan el foco, cierran con `Escape` y lo devuelven al botón que los abrió.
+- [ ] Un formulario inválido enfoca el primer campo con error.
+
+Responsive, sin desplazamiento horizontal:
+
+- [ ] 375 px y 768 px: menú desplegable en la tienda y en el área admin.
+- [ ] 1280 px y 1440 px: menú completo y sesión visibles en la misma línea.
+
+### Casos para la demostración (modo mock)
+
+1. Sin sesión: buscar, combinar dos filtros en `/catalogo`, abrir un juego y agregarlo al carrito.
+2. Iniciar sesión como María: el carrito de invitado se fusiona; comprar y ver el pedido en `/compras`.
+3. Biblioteca, deseados y reseña de un juego comprado; en un juego no comprado se explica por qué no se puede reseñar.
+4. Como administrador: crear o editar un juego, previsualizar una imagen y consultar usuarios y estadísticas.
+5. Errores: contraseña incorrecta, cuenta suspendida (403) y, con el selector *Escenario*, sesión expirada, falla de red y error 500 con reintento.
+6. Con María, abrir `/admin`: la interfaz responde 403.
+7. En modo api, repetir una compra o una edición y volver a consultarla para mostrar que el backend la persistió.
+
+## Video demostrativo
+
+Recorrido grabado de máximo 5 minutos con los casos anteriores, exitosos y fallidos, indicando en
+pantalla el modo activo (barra superior: *Modo simulado* o *Modo API*).
+
+- Enlace: [Video demostrativo en Google Drive](https://drive.google.com/file/d/1MRvGqUS5Pn6Gx_LbORkxjA_KR6KYLeyP/view?usp=sharing) (4:45).
 
 ## Resolución de problemas frecuentes
 
