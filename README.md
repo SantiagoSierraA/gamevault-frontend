@@ -225,7 +225,7 @@ Responsive, sin desplazamiento horizontal:
 Recorrido grabado de máximo 5 minutos con los casos anteriores, exitosos y fallidos, indicando en
 pantalla el modo activo (barra superior: *Modo simulado* o *Modo API*).
 
-- Enlace: _pendiente, se agrega al grabarlo_.
+- Enlace: [Video demostrativo en Google Drive](https://drive.google.com/file/d/1MRvGqUS5Pn6Gx_LbORkxjA_KR6KYLeyP/view?usp=sharing) (4:45).
 
 ## Resolución de problemas frecuentes
 
