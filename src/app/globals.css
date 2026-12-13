@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/*
+ * GameVault UCN — identidad visual "Bóveda azul".
+ * Fondo negro y azul noche, azul eléctrico del logotipo como acento (#4A9AF0 / #246BC4),
+ * blanco para títulos y grises azulados para textos secundarios. Sin violetas ni cianes.
+ * Contraste sobre night-900 (#070b14): fog-100 ≈ 17:1, fog-400 ≈ 7.8:1, fog-500 ≈ 5.1:1,
+ * brand-400 ≈ 6.6:1, ice-300 ≈ 9.5:1; botón primario brand-600 (#2a72c2) con texto blanco ≈ 4.9:1.
+ */
+@theme {
+  --color-night-950: #04070d;
+  --color-night-900: #070b14;
+  --color-night-850: #0b1522;
+  /* Azul noche (superficies). */
+  --color-night-800: #101d2d;
+  --color-night-750: #13233a;
+  /* Azul profundo (superficies elevadas y secciones). */
+  --color-night-700: #172b42;
+  --color-night-600: #24395a;
+  --color-night-500: #34507a;
+
+  --color-fog-50: #f4f7fb;
+  --color-fog-100: #e8edf4;
+  --color-fog-200: #d2dbe7;
+  --color-fog-300: #b3c1d3;
+  --color-fog-400: #91a8c2;
+  --color-fog-500: #6f86a2;
+
+  /* Azul eléctrico (acciones y acentos), derivado del logotipo. */
+  --color-brand-200: #cfe3fb;
+  --color-brand-300: #9cc6f6;
+  /* Azul secundario. */
+  --color-brand-400: #4a9af0;
+  /* Azul principal. */
+  --color-brand-500: #2f80d8;
+  /* Fondo de botones: un tono más oscuro que el principal para que el texto blanco cumpla 4.5:1. */
+  --color-brand-600: #2a72c2;
+  --color-brand-700: #2263aa;
+  --color-brand-800: #17467f;
+
+  /* Azul claro (información, enlaces secundarios y foco). */
+  --color-ice-200: #d6e9fd;
+  --color-ice-300: #8ec2f7;
+  --color-ice-400: #5aa6f2;
+  --color-ice-500: #3b8de6;
+
+  --color-success-300: #6ee7b7;
+  --color-success-500: #10b981;
+  --color-warning-300: #fcd34d;
+  --color-warning-500: #f59e0b;
+  --color-danger-300: #fca5a5;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+
+  --radius-card: 1.25rem;
+  --shadow-glow: 0 0 0 1px rgb(74 154 240 / 0.35), 0 14px 32px -18px rgb(36 107 196 / 0.55);
+  --shadow-panel: 0 24px 60px -24px rgb(0 0 0 / 0.75);
+
+  --animate-fade-up: fade-up 0.35s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), "Roboto Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    /* El encabezado es fijo: sin esto, el campo enfocado o el ancla quedan tapados por él. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply min-h-dvh bg-night-900 font-sans text-fog-100 antialiased;
+    /* Una sola luz azul tenue arriba a la derecha, como en la portada. */
+    background-image: radial-gradient(70rem 36rem at 90% -20%, rgb(36 107 196 / 0.14), transparent 65%);
+    background-attachment: fixed;
+  }
+
+  /* Títulos: Roboto Condensed seminegrita (600). Cada vista ajusta solo tamaño y espaciado. */
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold tracking-normal text-fog-50;
+  }
+
+  /* Foco visible y consistente para teclado en toda la app. */
+  :focus-visible {
+    outline: 2px solid var(--color-ice-300);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+
+  ::selection {
+    background: rgb(36 107 196 / 0.6);
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility surface {
+  @apply rounded-[var(--radius-card)] border border-night-600/70 bg-night-800/80 backdrop-blur;
+  box-shadow: var(--shadow-panel);
+}

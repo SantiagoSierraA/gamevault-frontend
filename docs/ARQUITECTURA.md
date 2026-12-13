@@ -17,7 +17,7 @@ no saben de dónde vienen los datos.
 |---|---|---|
 | `src/app` | Rutas, layouts, `loading.tsx`, `error.tsx`. Coordina flujos. | Hacer `fetch` directo ni importar `src/mocks`. |
 | `src/components` | Presentación reutilizable con props tipadas. | Hacer solicitudes HTTP ni importar `src/mocks`. |
-| `src/services` | Interfaces de dominio (`AuthService`, `CatalogService`, `CartService`, `OrderService`, …), adaptadores **api** y la fábrica que elige el adaptador. | Contener datos simulados. |
+| `src/services` | Interfaces de dominio (`AuthService`, `CatalogService`, `CartService`, `OrderService`, `LibraryService`, `WishlistService`, `ReviewService`, …), adaptadores **api** y la fábrica que elige el adaptador. | Contener datos simulados. |
 | `src/mocks` | Datos mínimos, escenarios controlados y adaptadores **mock** que implementan los mismos contratos. | Ser importado por páginas o componentes. |
 | `src/types` | Modelos de dominio, DTO del backend, formularios, errores. | — |
 | `src/hooks` | `useSession`, `useCart`, hooks de consulta (`useAsync`) y de interfaz. | — |
@@ -54,14 +54,21 @@ Ambos adaptadores entregan a la interfaz un único tipo `AppError`:
 - **Clasificaciones:** el backend no expone clasificaciones; se modelan como constantes compartidas
   en `src/lib` y se usan igual en ambos modos, sin inventar endpoints.
 - **Fechas:** el backend devuelve UTC sin `Z`; se interpretan como UTC al formatear.
+- **Rutas protegidas:** `/biblioteca`, `/deseados`, `/compras` y `/admin/*` esperan la sesión del
+  navegador con `RoleGate`, así que sus páginas declaran `instant = false`: no se validan como
+  navegación instantánea. Las partes que leen la ruta van dentro de `Suspense` para prerenderizar.
+- **Foco visible:** todos los controles usan el contorno de `:focus-visible`. En Tailwind 4,
+  `outline-none` anula también un `outline-*` posterior, así que no se usa en controles enfocables.
+- **Imágenes:** se envían como `multipart/form-data` con el mismo cliente HTTP; el navegador fija
+  el `Content-Type` con su separador.
 
 ## Módulos
 
 | Módulo | Rama | Estado |
 |---|---|---|
-| 1 · Identidad y autenticación (+ infraestructura común) | `feature/modulo-1-auth` | En desarrollo |
-| 2 · Catálogo público | `feature/modulo-2-catalogo` | Pendiente |
-| 3 · Carrito y compras | `feature/modulo-3-compras` | Pendiente |
-| 4 · Biblioteca y personalización | — | Previsto, no autorizado |
-| 5 · Administración | — | Previsto, no autorizado |
-| 6 · Calidad, accesibilidad e integración | — | Previsto, no autorizado |
+| 1 · Identidad y autenticación (+ infraestructura común) | `feature/modulo-1-auth` | Integrado en `develop` |
+| 2 · Catálogo público | `feature/modulo-2-catalogo` | Integrado en `develop` |
+| 3 · Carrito y compras | `feature/modulo-3-compras` | Integrado en `develop` |
+| 4 · Biblioteca y personalización | `feature/modulo-4-biblioteca` | Integrado en `develop` |
+| 5 · Administración | `feature/modulo-5-admin` | Integrado en `develop` |
+| 6 · Calidad, accesibilidad e integración | `feature/modulo-6-calidad` | En desarrollo |

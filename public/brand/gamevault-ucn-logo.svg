@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300" role="img" aria-labelledby="title desc">
+  <title id="title">GameVault UCN</title>
+  <desc id="desc">Minimalist GameVault UCN wordmark with a geometric U-shaped vault emblem, upward arrow and small plus sign in blue and white.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A9AF0"/>
+      <stop offset="1" stop-color="#246BC4"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(22 18)">
+    <!-- Geometric U / vault emblem -->
+    <path d="M36 18 H196 V133 C196 205 153 246 116 262 C79 246 36 205 36 133 Z"
+          fill="#101D2D" stroke="url(#blue)" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M76 60 V137 C76 174 92 194 116 207 C140 194 156 174 156 137 V60"
+          fill="none" stroke="#F4F7FB" stroke-width="25" stroke-linecap="square" stroke-linejoin="round"/>
+    <!-- Upward arrow in the center -->
+    <path d="M116 86 L82 126 H101 V171 H131 V126 H150 Z" fill="url(#blue)"/>
+    <!-- Small plus detail -->
+    <path d="M116 185 V211 M103 198 H129" stroke="#F4F7FB" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="275" y="164" font-size="94" font-weight="750" letter-spacing="-3" fill="#F4F7FB">Game<tspan fill="#4A9AF0">Vault</tspan></text>
+    <text x="283" y="226" font-size="27" font-weight="650" letter-spacing="10" fill="#91A8C2">UCN</text>
+  </g>
+</svg>
