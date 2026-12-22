@@ -1,19 +1,48 @@
-# GameVault UCN — Frontend
+# GameVault — Tienda digital de videojuegos (frontend)
 
-Frontend de **GameVault UCN**, una tienda digital de videojuegos desarrollada para el Taller 2 de
-*Introducción al Desarrollo Web y Móvil* (Universidad Católica del Norte, 2.º semestre 2026).
+**GameVault** es el frontend de una tienda digital de videojuegos: catálogo con búsqueda y filtros, detalle de
+cada juego con reseñas, carrito, compras, biblioteca, lista de deseados y un área de administración con gestión
+de juegos, usuarios y estadísticas de popularidad.
 
-Es una aplicación **Next.js (App Router)** independiente que consume la API REST del backend
-**FastAPI** de GameVault UCN. Puede ejecutarse en dos modos:
+Es una aplicación **Next.js 16 (App Router)** con **React 19**, **TypeScript** y **Tailwind CSS 4** que consume la
+API REST de un backend **FastAPI**. Puede ejecutarse en dos modos:
 
 | Modo | Variable | Qué hace |
 |---|---|---|
 | **mock** | `NEXT_PUBLIC_DATA_SOURCE=mock` | Usa los datos y escenarios de `src/mocks`. No necesita el backend. |
 | **api** | `NEXT_PUBLIC_DATA_SOURCE=api` | Consume el backend FastAPI real en `NEXT_PUBLIC_API_BASE_URL`. |
 
-> El modo **mock** sirve para demostrar la experiencia de usuario. **No** acredita autenticación
+> El modo **mock** sirve para mostrar la experiencia de usuario. **No** acredita autenticación
 > real, autorización, seguridad, reglas de negocio ni persistencia: eso solo lo demuestra el modo
 > **api** contra FastAPI. La interfaz muestra siempre qué modo está activo.
+
+![Página de inicio de GameVault](docs/capturas/inicio.png)
+
+| Catálogo con filtros | Detalle de un juego |
+|---|---|
+| ![Catálogo](docs/capturas/catalogo.png) | ![Detalle de juego](docs/capturas/detalle-juego.png) |
+| **Carrito** | **Biblioteca** |
+| ![Carrito](docs/capturas/carrito.png) | ![Biblioteca](docs/capturas/biblioteca.png) |
+| **Panel de administración** | **Estadísticas de popularidad** |
+| ![Panel de administración](docs/capturas/admin-panel.png) | ![Estadísticas](docs/capturas/admin-estadisticas.png) |
+
+<p align="center"><img src="docs/capturas/movil-catalogo.png" alt="Catálogo en móvil" width="300"></p>
+
+> Las capturas se tomaron en modo mock, con los datos de ejemplo de `src/mocks`.
+
+## Funcionalidades
+
+- **Catálogo** con búsqueda, filtros combinables guardados en la URL (categoría, plataforma, precio) y orden.
+- **Detalle de juego** con galería, precio y oferta vigente, ficha técnica y reseñas de quienes lo compraron.
+- **Carrito** de invitado que se fusiona con el de la cuenta al iniciar sesión, con totales y descuentos.
+- **Compras, biblioteca y deseados** por usuario, con historial de pedidos y su detalle.
+- **Cuentas:** registro con validación, verificación por código, inicio de sesión y rutas protegidas por rol.
+- **Administración:** gestión de juegos (con vista previa de imagen), categorías, clasificaciones, usuarios con
+  suspensión confirmada y estadísticas de popularidad por período.
+- **Errores controlados:** en modo mock, un selector de *Escenario* simula sesión expirada, falla de red y
+  error 500 con reintento.
+- **Accesibilidad:** navegación completa con teclado, foco visible, diálogos que atrapan el foco y diseño
+  adaptable de 375 px a 1440 px.
 
 ## Tecnologías y versiones
 
@@ -49,13 +78,13 @@ Es una aplicación **Next.js (App Router)** independiente que consume la API RES
     `npm install -g npm@12.2.1`.
   - Comprobar: `node -v` → `v24.22.1` y `npm -v` → `12.2.1`.
 - **Git**.
-- Para el modo **api**: el backend FastAPI de GameVault UCN (Python 3.12+).
+- Para el modo **api**: el backend FastAPI de GameVault (Python 3.12+).
 
 ## Instalación
 
 ```bash
-git clone https://github.com/JaZzel18/FrontEnd_GameVault_UCN.git
-cd FrontEnd_GameVault_UCN
+git clone https://github.com/SantiagoSierraA/gamevault-frontend.git
+cd gamevault-frontend
 npm install            # instala dependencias y activa los hooks de Husky
 cp .env.example .env.local   # Windows (PowerShell): Copy-Item .env.example .env.local
 ```
@@ -158,7 +187,7 @@ Detalle en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ## Flujo de trabajo (GitFlow y Conventional Commits)
 
-- `main`: versión estable; solo recibe `develop` al cierre del taller mediante PR revisado.
+- `main`: versión estable; recibe `develop` mediante PR revisado.
 - `develop`: integración; recibe las ramas `feature/*` mediante PR revisado por otro integrante.
 - `feature/<nombre>`: una por funcionalidad, creada desde `develop` actualizado.
 - Commits: `tipo(alcance): descripción` con tipos `feat`, `fix`, `docs`, `style`, `refactor`,
@@ -180,9 +209,9 @@ npm run test        # 23 archivos, 111 pruebas (Vitest + Testing Library, modo m
 npm run lint && npm run typecheck && npm run build
 ```
 
-### Pruebas exigidas por el enunciado
+### Qué cubren las pruebas
 
-| Exigencia | Archivo | Qué comprueba |
+| Área | Archivo | Qué comprueba |
 |---|---|---|
 | Contrato del cliente HTTP | `src/tests/auth/auth-api-adapter.test.ts` | Ruta, método, Bearer y mapeo de `POST /auth/login` y `/auth/me`; 401, 422 por campo, 429, red y 500 |
 | Filtros del catálogo | `src/tests/catalog/catalog-filters.test.ts` | Filtros combinados en la URL, valores manipulados, parámetros exactos de `GET /games` y rango de precios |
@@ -210,7 +239,7 @@ Responsive, sin desplazamiento horizontal:
 - [ ] 375 px y 768 px: menú desplegable en la tienda y en el área admin.
 - [ ] 1280 px y 1440 px: menú completo y sesión visibles en la misma línea.
 
-### Casos para la demostración (modo mock)
+### Recorrido sugerido (modo mock)
 
 1. Sin sesión: buscar, combinar dos filtros en `/catalogo`, abrir un juego y agregarlo al carrito.
 2. Iniciar sesión como María: el carrito de invitado se fusiona; comprar y ver el pedido en `/compras`.
@@ -219,13 +248,6 @@ Responsive, sin desplazamiento horizontal:
 5. Errores: contraseña incorrecta, cuenta suspendida (403) y, con el selector *Escenario*, sesión expirada, falla de red y error 500 con reintento.
 6. Con María, abrir `/admin`: la interfaz responde 403.
 7. En modo api, repetir una compra o una edición y volver a consultarla para mostrar que el backend la persistió.
-
-## Video demostrativo
-
-Recorrido grabado de máximo 5 minutos con los casos anteriores, exitosos y fallidos, indicando en
-pantalla el modo activo (barra superior: *Modo simulado* o *Modo API*).
-
-- Enlace: [Video demostrativo en Google Drive](https://drive.google.com/file/d/1MRvGqUS5Pn6Gx_LbORkxjA_KR6KYLeyP/view?usp=sharing) (4:45).
 
 ## Resolución de problemas frecuentes
 
@@ -239,3 +261,9 @@ pantalla el modo activo (barra superior: *Modo simulado* o *Modo API*).
 | No llega el código de verificación (modo api) | En modo desarrollo el backend lo guarda en `Backend/outbox/` como archivo `.html`. |
 | Los hooks de Git no se ejecutan | Ejecuta `npm install` (o `npx husky`) dentro del repositorio. |
 | Errores de archivos bloqueados en OneDrive | Pausa la sincronización o excluye `node_modules` y `.next`. |
+
+---
+
+Proyecto desarrollado en equipo por Santiago Sierra y Emerson (usuario de GitHub JaZzel18). Santiago desarrolló
+principalmente la biblioteca, los deseados y las reseñas, el área de administración (juegos, usuarios y estadísticas) y el trabajo de
+calidad: accesibilidad, rutas protegidas y pruebas automatizadas.

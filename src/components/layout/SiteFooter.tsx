@@ -9,8 +9,7 @@ export function SiteFooter() {
         <div className="flex max-w-sm flex-col gap-3">
           <Logo size="lg" />
           <p className="text-sm text-fog-400">
-            Tu bóveda de videojuegos. Proyecto académico del curso Introducción al Desarrollo Web y
-            Móvil — Universidad Católica del Norte.
+            Tu bóveda de videojuegos: catálogo, ofertas, biblioteca y deseados en un solo lugar.
           </p>
         </div>
         <nav aria-label="Enlaces del pie de página">

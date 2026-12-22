@@ -56,7 +56,7 @@ export function CheckoutReview({ cart, processing, error, retrySafe, onConfirm, 
 
       <CartSummary cart={cart} title="Total a pagar">
         <Alert tone="info" title="Compra simulada">
-          Es un proyecto académico: no se realiza ningún cobro ni se piden datos de pago.
+          Es una tienda de demostración: no se realiza ningún cobro ni se piden datos de pago.
         </Alert>
         {error ? (
           <Alert tone="error" title={retrySafe ? "No pudimos confirmar la compra" : "El servidor rechazó la compra"}>
