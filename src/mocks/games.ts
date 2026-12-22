@@ -2,10 +2,10 @@ import type { MockGameRecord } from "@/mocks/data/catalog";
 import type { GameImage } from "@/types/catalog";
 
 function illustrations(game: MockGameRecord): GameImage[] {
-  const cover: GameImage = { id: game.id * 100, url: `/mock/covers/${game.slug}.svg`, isCover: true, sortOrder: 0 };
+  const cover: GameImage = { id: game.id * 100, url: `/mock/covers/${game.slug}.jpg`, isCover: true, sortOrder: 0 };
   const shots = Array.from({ length: game.screenshots }, (_, index) => ({
     id: game.id * 100 + index + 1,
-    url: `/mock/shots/${game.slug}-${index + 1}.svg`,
+    url: `/mock/shots/${game.slug}-${index + 1}.jpg`,
     isCover: false,
     sortOrder: index + 1,
   }));

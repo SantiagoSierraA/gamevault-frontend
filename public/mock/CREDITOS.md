@@ -1,0 +1,20 @@
+# Créditos de las imágenes de demostración
+
+Las portadas y capturas de `covers/` y `shots/` se hicieron a partir de fotos de
+[Unsplash](https://unsplash.com), usadas bajo la [Licencia Unsplash](https://unsplash.com/license).
+Los juegos son ficticios; las portadas solo agregan el título sobre la foto.
+
+| Juego | Fotos de origen |
+|---|---|
+| crimson-vanguard | [photo-1636922861058-ac8d49cb5147](https://images.unsplash.com/photo-1636922861058-ac8d49cb5147), [photo-1704278483976-9cca15325bc0](https://images.unsplash.com/photo-1704278483976-9cca15325bc0), [photo-1603459404736-ee279d02d26c](https://images.unsplash.com/photo-1603459404736-ee279d02d26c) |
+| silver-horizon | [photo-1536048810607-3dc7f86981cb](https://images.unsplash.com/photo-1536048810607-3dc7f86981cb), [photo-1531932594968-e5e5e9dee95a](https://images.unsplash.com/photo-1531932594968-e5e5e9dee95a), [photo-1589891685391-b37508e8df4c](https://images.unsplash.com/photo-1589891685391-b37508e8df4c) |
+| glass-kingdom | [photo-1518709268805-4e9042af9f23](https://images.unsplash.com/photo-1518709268805-4e9042af9f23), [photo-1449452198679-05c7fd30f416](https://images.unsplash.com/photo-1449452198679-05c7fd30f416), [photo-1553434320-e9f5757140b1](https://images.unsplash.com/photo-1553434320-e9f5757140b1) |
+| frostwood-tales | [photo-1610011722905-a2d4b5fca8c0](https://images.unsplash.com/photo-1610011722905-a2d4b5fca8c0), [photo-1610400131057-851685802145](https://images.unsplash.com/photo-1610400131057-851685802145), [photo-1654756451106-1b8e65da7f70](https://images.unsplash.com/photo-1654756451106-1b8e65da7f70) |
+| iron-circuit | [photo-1733575688972-fd5779ecb0db](https://images.unsplash.com/photo-1733575688972-fd5779ecb0db), [photo-1594818379709-c56870d59424](https://images.unsplash.com/photo-1594818379709-c56870d59424), [photo-1676319884704-ac12ac3b6226](https://images.unsplash.com/photo-1676319884704-ac12ac3b6226) |
+| nightfall-drift | [photo-1495709165577-351d14380bdd](https://images.unsplash.com/photo-1495709165577-351d14380bdd), [photo-1619204715997-1367fe5812f1](https://images.unsplash.com/photo-1619204715997-1367fe5812f1), [photo-1634244034783-b776d7a7b89b](https://images.unsplash.com/photo-1634244034783-b776d7a7b89b) |
+| solar-reign | [photo-1643330683233-ff2ac89b002c](https://images.unsplash.com/photo-1643330683233-ff2ac89b002c), [photo-1654263391025-4c4809a37f5c](https://images.unsplash.com/photo-1654263391025-4c4809a37f5c), [photo-1701014159143-09482059f571](https://images.unsplash.com/photo-1701014159143-09482059f571) |
+| emberlight-saga | [photo-1557951959-e3e30ee937e5](https://images.unsplash.com/photo-1557951959-e3e30ee937e5), [photo-1496483353456-90997957cf99](https://images.unsplash.com/photo-1496483353456-90997957cf99), [photo-1495467033336-2effd8753d51](https://images.unsplash.com/photo-1495467033336-2effd8753d51) |
+| velocity-nexus | [photo-1541702467897-41915a07d3a7](https://images.unsplash.com/photo-1541702467897-41915a07d3a7), [photo-1535391879778-3bae11d29a24](https://images.unsplash.com/photo-1535391879778-3bae11d29a24), [photo-1608690158878-1a96b29b455b](https://images.unsplash.com/photo-1608690158878-1a96b29b455b) |
+| shattered-aegis | [photo-1553986782-9f6de60b51b4](https://images.unsplash.com/photo-1553986782-9f6de60b51b4), [photo-1600081522768-cb2e80ed4491](https://images.unsplash.com/photo-1600081522768-cb2e80ed4491), [photo-1573932925621-4a07d654bf77](https://images.unsplash.com/photo-1573932925621-4a07d654bf77) |
+| moonlit-harbor | [photo-1590418606746-018840f9cd0f](https://images.unsplash.com/photo-1590418606746-018840f9cd0f), [photo-1437751059337-ea72d4f73fcf](https://images.unsplash.com/photo-1437751059337-ea72d4f73fcf), [photo-1566342088293-38debd381c63](https://images.unsplash.com/photo-1566342088293-38debd381c63) |
+| copper-skies | [photo-1512641406448-6574e777bec6](https://images.unsplash.com/photo-1512641406448-6574e777bec6), [photo-1490735891913-40897cdaafd1](https://images.unsplash.com/photo-1490735891913-40897cdaafd1), [photo-1567304441104-d7a7d3e4bc1b](https://images.unsplash.com/photo-1567304441104-d7a7d3e4bc1b) |

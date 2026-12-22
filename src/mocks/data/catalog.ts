@@ -3,7 +3,7 @@ import type { Category, GameImage } from "@/types/catalog";
 /**
  * Catálogo de demostración del modo mock. Títulos, categorías y precios replican el seed del
  * backend (app/seeders/data.py) para que ambos modos se vean coherentes. Las imágenes son
- * ilustraciones SVG propias servidas desde /public/mock.
+ * fotos de Unsplash (Licencia Unsplash) servidas desde /public/mock; ver public/mock/CREDITOS.md.
  */
 
 export const MOCK_CATEGORIES: MockCategoryRecord[] = [

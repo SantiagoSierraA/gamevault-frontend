@@ -28,7 +28,9 @@ API REST de un backend **FastAPI**. Puede ejecutarse en dos modos:
 
 <p align="center"><img src="docs/capturas/movil-catalogo.png" alt="Catálogo en móvil" width="300"></p>
 
-> Las capturas se tomaron en modo mock, con los datos de ejemplo de `src/mocks`.
+> Las capturas se tomaron en modo mock, con los datos de ejemplo de `src/mocks`. Los juegos son ficticios y sus
+> portadas e imágenes se hicieron con fotos de [Unsplash](https://unsplash.com), usadas bajo la
+> [Licencia Unsplash](https://unsplash.com/license) (detalle en [`public/mock/CREDITOS.md`](public/mock/CREDITOS.md)).
 
 ## Funcionalidades
 
