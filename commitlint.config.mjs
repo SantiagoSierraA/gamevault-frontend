@@ -1,4 +1,4 @@
-// Conventional Commits con los tipos admitidos por el enunciado del Taller 2.
+// Conventional Commits con los tipos admitidos en el proyecto.
 // Formato: tipo(alcance opcional): descripcion
 const config = {
   extends: ["@commitlint/config-conventional"],

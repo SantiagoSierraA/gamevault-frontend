@@ -264,6 +264,4 @@ Responsive, sin desplazamiento horizontal:
 
 ---
 
-Proyecto desarrollado en equipo por Santiago Sierra y Emerson (usuario de GitHub JaZzel18). Santiago desarrolló
-principalmente la biblioteca, los deseados y las reseñas, el área de administración (juegos, usuarios y estadísticas) y el trabajo de
-calidad: accesibilidad, rutas protegidas y pruebas automatizadas.
+Proyecto desarrollado en equipo por Santiago Sierra (@SantiagoSierraA) y Emerson (@JaZzel18).
